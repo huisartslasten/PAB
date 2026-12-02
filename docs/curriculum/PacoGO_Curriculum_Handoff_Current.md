@@ -11088,3 +11088,41 @@ This supersedes the mistaken direction proposed in the preceding cutover discuss
 
 ### Next concrete step
 First verify Full Regression on the corrective branch state. Then prepare a source/target inventory and a restorable LIVE backup/rollback plan for the exact TEST → LIVE copy. Before any destructive LIVE restore or overwrite, verify the exact scope and recovery path. Keep application host routing independent: LIVE → LIVE, TEST → TEST.
+
+
+## 86. TEST → LIVE applicatiecode-release uitgevoerd (2 december 2026)
+
+### Gebruikersopdracht en uitgevoerde release
+De gebruiker heeft expliciet opgedragen de TEST-versie LIVE te maken. Dit is de expliciete toestemming om de LIVE-branch bij te werken.
+
+- Bron: `refactor/professional-v1`
+- Broncommit: `218e52bdbe3ee136e0b9777438e42ec7e2466a45`
+- Doel: `main` (GitHub Pages / pacogo.org)
+- Oude main-head vóór release: `9ddb18aaafec265f2239bb68b05723468c5607f9`
+- Nieuwe main-head na release: `218e52bdbe3ee136e0b9777438e42ec7e2466a45`
+- Uitvoering: fast-forward van main naar de exact geteste TEST/ontwikkelbranch-commit; geen force push.
+- GitHub heeft de branch-update bevestigd. De main-branch wijst nu exact naar dezelfde commit als `refactor/professional-v1`.
+
+### Regression
+- Full Regression #4423: SUCCESS op exact commit `218e52bdbe3ee136e0b9777438e42ec7e2466a45`.
+- Dezelfde commit is vóór de branch-update opnieuw gecontroleerd via de GitHub Actions-run; status completed, conclusion success.
+- Geen codebestanden aangepast tijdens deze releasehandeling.
+
+### Backend-scheiding
+De reeds gecontroleerde host-routing blijft onderdeel van de vrijgegeven code:
+- `pacogo.org` / `www.pacogo.org` → Supabase LIVE `ncpkqrvxljxwboavxtak`.
+- TEST/lokale hosts → Supabase TEST `btnhhvtpmuvrpbnkyjnm`.
+De applicatiecode-release verandert deze scheiding niet. De eerder door de gebruiker uitgevoerde Supabase database-, Storage- en Edge Function-vervangingsstappen zijn niet opnieuw uitgevoerd.
+
+### Publicatieverificatie — nog open
+- GitHub `main` staat aantoonbaar op de vrijgegeven commit.
+- De repository bevat op main de nieuwe `index.html`, `auth.html`, `skills.html` en `src/app/runtime.js`.
+- De daadwerkelijke externe GitHub Pages-publicatie en browser-smoketest konden in deze sessie niet onafhankelijk worden bevestigd: de externe website was vanuit de uitvoeromgeving niet bereikbaar door DNS-resolutieproblemen.
+- Claim daarom nog niet dat de website in de browser volledig live en getest is. Eerstvolgende stap: controleer `https://pacogo.org` in de browser en voer login/dashboard-smoketest uit. Bij fout: exacte fout vastleggen en oorzaak isoleren; geen patch op basis van aannames.
+
+### Huidige branch- en commitstatus
+- `main` / LIVE: `218e52bdbe3ee136e0b9777438e42ec7e2466a45`.
+- `refactor/professional-v1`: `218e52bdbe3ee136e0b9777438e42ec7e2466a45` vóór deze handoff-update.
+- Geen Supabase-wijzigingen uitgevoerd in deze chat.
+- Deze handoff-update maakt een nieuwe documentatiecommit op `refactor/professional-v1`; voer Full Regression uit op die nieuwe exacte commit en noteer het resultaat voordat verder wordt gebouwd.
+- Sectie 86 is de actuele status na de release en supersedeert oudere zinnen in eerdere secties die stellen dat main/LIVE nog niet was bijgewerkt. Historische migratiebeslissingen en Supabase-uitvoeringsregistraties blijven behouden.

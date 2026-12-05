@@ -54,3 +54,15 @@
 - De precieze technische contracten, fysieke module, API's en opslag blijven open; er is geen implementatiebesluit genomen.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+
+## 2026-12-05 — Quest Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Quest Engine goedgekeurd als eigenaar van missies en doelvoortgang.
+- Vastgelegd: Quest-definities, objective-definities, prerequisites, activeringsvoorwaarden, voltooiingsvoorwaarden, verwijzingen naar beloningen en actuele Quest-status.
+- Een Quest kan generieke interacties aanvragen via de Interaction Engine en leeractiviteiten starten via de Learning Engine, zonder die verantwoordelijkheden over te nemen.
+- Vastgelegd dat Quest-voltooiing ervaringsvoortgang is en geen academische mastery.
+- Twee technische grenzen zijn expliciet opengehouden: de verhouding tussen Quest Engine-status en Progress Engine-ervaringsvoortgang, en de relatie met de bestaande `src/features/challenges/challenge-registry.js`. Er is geen besluit genomen om bestaande Challenge-functionaliteit te vervangen, samen te voegen of te dupliceren.
+- Geen nieuwe fysieke module, API, event-schema, opslagmodel of database besloten.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

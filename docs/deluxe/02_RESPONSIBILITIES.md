@@ -113,7 +113,69 @@ De verantwoordelijkheid moet uiteindelijk aantoonbaar maken dat:
 
 Dit zijn acceptatierichtingen voor de latere technische uitwerking; er is in deze documentatiestap geen nieuwe test of implementatie toegevoegd.
 
-## 4. Beoogde overige Deluxe-onderdelen — verantwoordelijkheden nog uit te werken
+## 4. Learning Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 5 december 2026.** De precieze technische contracten zijn nog niet vastgesteld.
+
+### 4.1 Doel
+
+De Learning Engine is de centrale verbinding die ervoor zorgt dat alle leeractiviteiten — gewone lessen, oefeningen, spellen en opdrachten in de Deluxe-wereld — via de bestaande PacoGO-leerfunctionaliteit verlopen.
+
+De Learning Engine orkestreert de start en afhandeling van een leeractiviteit. Het is geen tweede leer-, curriculum-, oefen- of beoordelingssysteem.
+
+### 4.2 Wat de Learning Engine doet
+
+- Een aangevraagde leeractiviteit verbinden met de juiste bestaande PacoGO-owner.
+- De activiteit via de bestaande Practice- of Curriculum-functionaliteit starten.
+- Antwoorden en interacties doorgeven aan de bestaande controller of runtime die daarvoor verantwoordelijk is.
+- Het resultaat van de activiteit op een herkenbare manier teruggeven aan de aanvragende ervaring.
+- Waar van toepassing de bestaande Curriculum Engine de leerobservaties laten verwerken.
+
+### 4.3 Wat de Learning Engine nadrukkelijk niet doet
+
+- Zelf SLO-doelen of curriculumstructuren definiëren.
+- Zelf bepalen of een leerling een vaardigheid beheerst.
+- Zelf evidence, inference, mastery, leerprogress of drempelwaarden berekenen.
+- Een tweede bron voor leerlingstatus of leerresultaten introduceren.
+- Lesinhoud, vragen, oefeningen of gamecatalogi dupliceren.
+- Quest- of verhaalvoortgang gelijkstellen aan academische leerbeheersing.
+
+### 4.4 Bestaande canonieke owners
+
+| Verantwoordelijkheid | Bestaande owner |
+|---|---|
+| Lessen en lesworkflows | `src/features/lessons/` |
+| Practice-facade en vraagcyclus | `src/features/practice/` |
+| Gamecatalogus | `src/services/game-catalog.js` |
+| Curriculumuitvoering, evidence, inference en mastery | `pacogo-engine/` en bestaande services |
+
+Er is op basis van de huidige audit geen afzonderlijke fysieke Learning Engine-module vastgesteld. De Learning Engine is op dit moment een goedgekeurde verantwoordelijkheid binnen de architectuur, geen besluit over een nieuwe map, service of API.
+
+### 4.5 Functionele werking
+
+1. Een PacoGO-onderdeel of Deluxe-ervaring vraagt om een leeractiviteit.
+2. De Learning Engine verbindt dat verzoek met de bestaande owner en laat die functionaliteit de activiteit uitvoeren.
+3. De bestaande oefen-, les-, spel- of toetsruntime verwerkt de activiteit en levert het resultaat.
+4. De Learning Engine geeft het resultaat terug aan de aanvragende ervaring.
+5. Waar het resultaat curriculumrelevante observaties bevat, verwerkt de bestaande Curriculum Engine die volgens de bestaande regels.
+
+Een Quest kan bijvoorbeeld vragen om een rekenactiviteit om een brug vrij te spelen. De Learning Engine verbindt die opdracht met de bestaande rekenfunctionaliteit. De Quest mag vervolgens haar eigen opdrachtvoortgang bepalen, maar niet zelfstandig concluderen dat de leerling een rekenvaardigheid beheerst.
+
+### 4.6 Open technische punten — nog geen besluit
+
+De precieze relatie tussen Content, Activity en Task, de bestaande les- en curriculum-modellen, en het exacte resultaat-/integratiecontract moeten eerst in de bestaande code en documentatie worden gecontroleerd. Er wordt nu geen nieuw datamodel, API-contract, event-schema of fysieke module-indeling vastgelegd.
+
+### 4.7 Testbare contractrichtingen
+
+- Leeractiviteiten uit verschillende PacoGO-ervaringen gebruiken de bestaande leerowners.
+- De Learning Engine introduceert geen tweede vraagcyclus, gamecatalogus of curriculumlogica.
+- Antwoorden worden verwerkt door de bestaande controller/runtime.
+- Curriculumrelevante observaties blijven door de bestaande Curriculum Engine verwerkt worden.
+- Ervaring-/Quest-voltooiing wordt niet als academische mastery opgeslagen of geïnterpreteerd.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen code of tests toe.
+
+## 5. Beoogde overige Deluxe-onderdelen — verantwoordelijkheden nog uit te werken
 
 Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goedgekeurde architectuurboom en de technische Blueprint. Ze zijn geen definitieve implementatiecontracten.
 
@@ -134,7 +196,7 @@ Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goe
 | PacoGO Design System | Gedeelde visuele taal en UI-bouwstenen | Relatie met bestaande design-system-primitieven |
 | Data & Infrastructure | Opslag en technische aansluiting | Alleen concrete behoeften; geen speculatieve tabellen |
 
-## 5. Vaste scheidingsgrenzen uit de bestaande Blueprint
+## 6. Vaste scheidingsgrenzen uit de bestaande Blueprint
 
 - Learning progress (curriculum evidence, inference, mastery en next action) blijft bij de bestaande curriculum-engine.
 - Experience progress (bijvoorbeeld bezochte scènes, storypositie en queststatus) is een ander domein en mag niet als academische beheersing worden geïnterpreteerd.
@@ -143,8 +205,10 @@ Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goe
 - De Experience Engine verandert de presentatie, niet de leerinhoud, antwoordcorrectheid of masteryregels.
 - Een adapter wordt alleen overwogen bij een bewezen contractmismatch, niet uit voorzorg.
 
-## 6. Volgende uitwerking
+## 7. Volgende uitwerking
 
-PACOGO CORE is als eerste verantwoordelijkheid door de gebruiker akkoord bevonden.
+PACOGO CORE en de verantwoordelijkheid van de Learning Engine zijn door de gebruiker akkoord bevonden.
 
-Ga vervolgens door met de onderdelen van de goedgekeurde architectuurboom, te beginnen met de Engine Layer en daarbinnen de Learning Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
+
+Ga daarna verder met het volgende onderdeel van de goedgekeurde architectuurboom. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.

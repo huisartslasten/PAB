@@ -66,3 +66,15 @@
 - Geen nieuwe fysieke module, API, event-schema, opslagmodel of database besloten.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+
+## 2026-12-05 — Game Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Game Engine goedgekeurd als verbinding tussen bestaande PacoGO-spellen en de PacoGO Deluxe-ervaring.
+- Vastgelegd dat Deluxe-contexten bestaande spellen kunnen starten en het spelresultaat terug kunnen ontvangen.
+- `src/services/game-catalog.js` blijft de canonieke gamecatalogus; bestaande game-runtimes blijven eigenaar van unieke spelmechanieken, scoring, beurten en winvoorwaarden.
+- De Game Engine introduceert geen tweede gamecatalogus of parallelle game-ID-naamruimte en dupliceert geen Practice-functionaliteit.
+- De Learning Engine blijft de centrale verbinding voor alle leeractiviteiten, waaronder spellen. De precieze samenwerking en start-/resultaatcontracten tussen beide engines blijven open.
+- Hergebruik van `src/features/practice/practice-game-template.js` blijft afhankelijk van een nadere controle van bestaande afnemers en dekking.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

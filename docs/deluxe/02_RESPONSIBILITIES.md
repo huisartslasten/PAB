@@ -1,6 +1,6 @@
 # PacoGO Deluxe — Verantwoordelijkheden v0.1
 
-**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine en Game Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
+**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine en Progress Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
 **Belangrijk:** dit document vult geen onbesliste grenzen zelf in.
 
 ## 1. Werkwijze
@@ -186,7 +186,7 @@ Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goe
 | Story Engine | Verhaalstructuur en verhaalvoortgang | Story-objecten, state en relatie met World/Quest |
 | Quest Engine | Missies en doelvoortgang | Objectives, prerequisites en completion contract |
 | Game Engine | Bestaande games vanuit Deluxe-context starten en resultaten teruggeven | Exacte technische samenwerking met Learning Engine en runtimecontracten |
-| Progress Engine | Voortgang binnen de ervaring | Strikte scheiding van academische leerprogress |
+| Progress Engine | Brede ervaringsvoortgang bijhouden en inzichtelijk maken | Ervaringsstatus gebruiken zonder Quest-status over te nemen of academische leerprogress te dupliceren |
 | Event Engine | Getypeerde communicatiefeiten tussen domeinen | Event-schema, dispatch en eventuele persistence |
 | Experience Engine | Presentatieprofielen en voorkeuren | Profielmodel, selectie en opslag |
 | Content System | Herbruikbare leer- en ervaringsinhoud | Relatie Content, Activity, Task en bestaande lesson-modellen |
@@ -207,11 +207,11 @@ Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goe
 
 ## 7. Volgende uitwerking
 
-PACOGO CORE en de verantwoordelijkheid van de Learning Engine zijn door de gebruiker akkoord bevonden.
+PACOGO CORE en de verantwoordelijkheden van de Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine en Progress Engine zijn door de gebruiker akkoord bevonden.
 
 De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 
-De Story Engine (§9), Quest Engine (§10) en Game Engine (§11) zijn door de gebruiker akkoord bevonden. Ga vervolgens verder met Progress Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+De Story Engine (§9), Quest Engine (§10), Game Engine (§11) en Progress Engine (§12) zijn door de gebruiker akkoord bevonden. Ga vervolgens verder met Event Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
 
 
 ## 8. Interaction Engine — verantwoordelijkheid vastgesteld
@@ -495,5 +495,85 @@ Er wordt nu geen nieuwe fysieke module, API, event-schema, opslagmodel of databa
 - De samenwerking met de Learning Engine dupliceert geen Practice- of curriculumfunctionaliteit.
 - Spelresultaten worden niet automatisch gelijkgesteld aan academische mastery.
 - De gedeelde practice-game-shell wordt alleen hergebruikt wanneer de bestaande code-audit dat ondersteunt.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.
+
+
+## 12. Progress Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 5 december 2026.** De precieze technische contracten, opslag en synchronisatie zijn nog niet vastgesteld.
+
+### 12.1 Doel
+
+De Progress Engine beheert en maakt de brede ervaringsvoortgang binnen PacoGO Deluxe inzichtelijk. Dit is nadrukkelijk iets anders dan academische leerprogress. De Progress Engine introduceert geen tweede algemeen leerlingvoortgangssysteem en neemt geen bestaande curriculumverantwoordelijkheid over.
+
+### 12.2 Wat de Progress Engine doet
+
+- Ervaringsvoortgang bijhouden, zoals bezochte scènes/locaties.
+- Verzamelde objecten binnen de Deluxe-ervaring bijhouden.
+- De positie binnen een verhaal als ervaringsvoortgang verwerken.
+- Deelname aan spellen binnen de ervaring registreren.
+- Ervaringsbeloningen en prestaties (achievements) binnen de Deluxe-context verwerken.
+- Een samenhangend overzicht van deze ervaringsvoortgang beschikbaar maken.
+- Waar relevant Quest-status betrekken in een breder overzicht van de ervaringsvoortgang, zonder eigenaar van die Quest-status te worden.
+
+Deze voorbeelden sluiten aan op de afbakening van experience progress in de bestaande Technical Blueprint v0.1.
+
+### 12.3 Wat de Progress Engine nadrukkelijk niet doet
+
+- Academische leerprogress, curriculumontwikkeling, evidence, inference, mastery of next learning action beheren of berekenen; dit blijft bij `pacogo-engine/` en de bestaande services.
+- Een tweede leerlingidentiteit, leerlingregistratie of algemeen leerlingvoortgangssysteem introduceren.
+- Quest-definities, objective-definities, voorwaarden of de actuele Quest/objective-status beheren; dit blijft bij de Quest Engine.
+- Zelf bepalen of een leeractiviteit inhoudelijk correct is of een leerling een vaardigheid beheerst.
+- Story-, Game-, World- of Interaction-domeinregels overnemen.
+- Ervaringsbeloningen, achievements, spelresultaten of Quest-voltooiing interpreteren als bewijs van academische beheersing.
+
+### 12.4 Verdeling van verantwoordelijkheden
+
+| Onderdeel | Verantwoordelijkheid |
+|---|---|
+| Progress Engine | Brede ervaringsvoortgang verzamelen, bijhouden en inzichtelijk maken |
+| Quest Engine | Quest-definities, objectives, voorwaarden en actuele Quest/objective-status beheren |
+| Story Engine | Verhaalstructuur en narratieve positie/voortgang beheren |
+| Game Engine en bestaande game-runtimes | Spelsessies en spelresultaten binnen hun bestaande verantwoordelijkheden afhandelen |
+| World System | Worlds, locaties, scènes en objecten beheren |
+| Bestaande Curriculum Engine | Academische leerprogress, curriculumobservaties, evidence, inference, mastery en next action volgens bestaande regels verwerken |
+| PACOGO CORE / bestaande leerlingvoorzieningen | Bestaande leerlingidentiteit en registratie behouden |
+
+### 12.5 Grens met Quest Engine
+
+De Quest Engine blijft de enige eigenaar van de actuele Quest- en objective-status en van de voorwaarden waarmee die status verandert. De Progress Engine mag die status lezen of als gegeven betrekken bij een breder overzicht van ervaringsvoortgang, maar wordt niet de eigenaar die Quest-status definieert, beoordeelt of wijzigt.
+
+Daarmee wordt de eerder opengehouden grens uit §10.7 verduidelijkt: Quest-domeinstatus hoort bij de Quest Engine; de Progress Engine is verantwoordelijk voor het bredere ervaringsvoortgangsoverzicht.
+
+### 12.6 Grens met academische leerprogress
+
+De Technical Blueprint v0.1 houdt learning progress en experience progress uitdrukkelijk gescheiden. Curriculum evidence, ontwikkeling/inference, mastery, next learning action en learner curriculum state blijven bij `pacogo-engine/` en bestaande persistence services.
+
+Bezochte scènes, verzamelde objecten, verhaalpositie, Quest-status, deelname aan spellen, ervaringsbeloningen en achievements zijn ervaringsvoortgang. Ze vormen op zichzelf geen bewijs van een curriculumclaim en mogen de academische leerstatus niet wijzigen.
+
+### 12.7 Bestaande owners en technische afbakening
+
+De bestaande canonieke owner voor academische leerprogress blijft `pacogo-engine/` en de bestaande services. De Quest Engine blijft eigenaar van Quest/objective-status. De Story Engine, Game Engine en World System blijven eigenaar van hun eigen domeinfeiten.
+
+In de huidige repository-audit is geen afzonderlijke bestaande Deluxe-owner voor de brede ervaringsvoortgang vastgesteld. Deze goedgekeurde verantwoordelijkheid beslist niet over een nieuwe fysieke module, API, event-schema, database, opslaglocatie of synchronisatiemechanisme. Er wordt geen nieuw algemeen leerlingvoortgangssysteem geïntroduceerd.
+
+### 12.8 Open technische punten — nog geen besluit
+
+- Welke bestaande ervaringsgegevens al worden bijgehouden en welke daarvan later door Progress Engine kunnen worden hergebruikt.
+- Hoe ervaringsgegevens technisch worden aangeleverd door Story, Quest, Game en World.
+- Of gegevens lokaal, persistent of op een andere bestaande manier worden bewaard en hoe eventuele synchronisatie werkt.
+- Hoe een ervaringsvoortgangsoverzicht wordt samengesteld en gepresenteerd.
+
+Deze punten worden pas onderzocht wanneer de technische uitwerking aan de beurt is. Er worden nu geen opslagkeuzes, nieuwe tabellen, API's of event-payloads vastgelegd.
+
+### 12.9 Testbare contractrichtingen
+
+- Ervaringsvoortgang blijft gescheiden van academische leerprogress.
+- De Quest Engine blijft eigenaar van actuele Quest/objective-status.
+- De Progress Engine kan Quest-status gebruiken voor een overzicht zonder deze status zelf te beheren of te wijzigen.
+- Verhaalpositie, bezochte scènes, verzamelde objecten, speldeelname en ervaringsbeloningen worden niet als academische mastery geïnterpreteerd.
+- De bestaande leerlingidentiteit en curriculumvoorzieningen blijven de enige canonieke owners voor hun domeinen.
+- Er wordt geen tweede algemeen leerlingvoortgangssysteem geïntroduceerd.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.

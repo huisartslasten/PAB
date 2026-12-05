@@ -88,7 +88,7 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 **Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Progress Engine.**
 
-PACOGO CORE, Learning Engine, Interaction Engine, Story Engine en Quest Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
+PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine en Game Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
 - doel;
 - wat het onderdeel wel doet;
 - wat het niet doet;

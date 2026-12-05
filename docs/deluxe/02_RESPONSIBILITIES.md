@@ -1,6 +1,6 @@
 # PacoGO Deluxe — Verantwoordelijkheden v0.1
 
-**Status:** PACOGO CORE-verantwoordelijkheid door gebruiker akkoord; overige onderdelen nog uit te werken.  
+**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine en Quest Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
 **Belangrijk:** dit document vult geen onbesliste grenzen zelf in.
 
 ## 1. Werkwijze
@@ -211,7 +211,7 @@ PACOGO CORE en de verantwoordelijkheid van de Learning Engine zijn door de gebru
 
 De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 
-De Story Engine is inmiddels als volgende verantwoordelijkheid door de gebruiker akkoord bevonden en is uitgewerkt in §9. Ga daarna verder met Quest Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+De Story Engine is inmiddels als volgende verantwoordelijkheid door de gebruiker akkoord bevonden en is uitgewerkt in §9. De Quest Engine is daarna eveneens akkoord bevonden en is uitgewerkt in §10. Ga vervolgens verder met Game Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
 
 
 ## 8. Interaction Engine — verantwoordelijkheid vastgesteld
@@ -340,5 +340,83 @@ De precieze technische relatie met World, Quest, Interaction en Learning Engine,
 - Een Story kan een Quest of leeractiviteit aanvragen zonder de domeinlogica daarvan over te nemen.
 - Narratieve keuzes en gevolgen beïnvloeden verhaalvoortgang, niet zelfstandig academische mastery.
 - De Story Engine dupliceert geen World-, Interaction-, Quest-, Learning- of Curriculum-eigenaarschap.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen code of tests toe.
+
+
+## 10. Quest Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 5 december 2026.** De precieze technische contracten en implementatievorm zijn nog niet vastgesteld.
+
+### 10.1 Doel
+
+De Quest Engine beheert missies (Quests) en de voortgang van de doelstellingen binnen die missies. Hij bepaalt op basis van de vastgelegde Quest-definities en voorwaarden welke missies en objectives beschikbaar, actief of voltooid zijn.
+
+### 10.2 Wat de Quest Engine doet
+
+- Quest-definities beheren.
+- Objective-definities binnen een Quest beheren.
+- Prerequisites (voorwaarden vooraf) vastleggen en toepassen.
+- Activation Conditions (activeringsvoorwaarden) beheren.
+- Completion Conditions (voltooiingsvoorwaarden) beheren.
+- Verwijzingen naar beloningen (Reward References) beheren.
+- De actuele Quest-status (Current Quest State) beheren.
+- Waar nodig de Interaction Engine inschakelen voor generieke interacties.
+- Waar nodig via de Learning Engine een bestaande PacoGO-leeractiviteit laten starten.
+- Vaststellen of Quest-doelstellingen volgens hun eigen voorwaarden zijn afgerond.
+
+### 10.3 Wat de Quest Engine nadrukkelijk niet doet
+
+- Zelf leeractiviteiten of leertaken dupliceren.
+- Zelf antwoorden op leeractiviteiten inhoudelijk beoordelen.
+- Curriculumregels, evidence, inference, mastery of academische leerprogress bepalen; dit blijft bij de bestaande Curriculum Engine en services.
+- Generieke interactiemechanieken uitvoeren; dat hoort bij de Interaction Engine.
+- Verhaalstructuur, dialogen of narratieve keuzes beheren; dat hoort bij de Story Engine.
+- Worlds, locaties, scènes of scene-objecten beheren; dat hoort bij het World System.
+- Een tweede leerlingidentiteit of gamecatalogus introduceren.
+- Quest-voltooiing gelijkstellen aan academische leerbeheersing.
+
+### 10.4 Verdeling van verantwoordelijkheden
+
+| Onderdeel | Verantwoordelijkheid |
+|---|---|
+| Quest Engine | Missies, objectives, voorwaarden, voltooiing, beloningsverwijzingen en Quest-status |
+| Story Engine | Narratieve structuur, dialogen, verhaalkeuzes en verhaalgevolgen |
+| World System | Worlds, locaties, scènes en de omgeving |
+| Interaction Engine | Generieke handelingen en interactieverloop |
+| Learning Engine | Een gevraagde leeractiviteit verbinden met bestaande PacoGO-leerfunctionaliteit |
+| Bestaande leerowner | De leeractiviteit en inhoudelijke beoordeling uitvoeren |
+| Bestaande Curriculum Engine | Curriculumrelevante observaties, evidence, inference en mastery volgens bestaande regels verwerken |
+| Progress Engine | Ervaringsvoortgang; de precieze grens met Quest-status is nog open |
+
+Voorbeeld: een Quest kan als doel hebben dat de leerling een rekenactiviteit voltooit om de energievoorziening van een ruimteschip te herstellen. De Quest Engine controleert of aan de Quest-voorwaarde voor dat doel is voldaan. De Learning Engine start de bestaande rekenactiviteit. De bestaande leer- en curriculumvoorzieningen blijven verantwoordelijk voor de inhoudelijke beoordeling en eventuele academische mastery.
+
+### 10.5 Ervaringsvoortgang en academische voortgang
+
+Quest- en objective-status behoren tot het ervaringsdomein en mogen niet worden geïnterpreteerd als academische leerbeheersing. Een voltooide Quest bewijst op zichzelf niet dat een leerling een vaardigheid beheerst.
+
+### 10.6 Bestaande owners en technische afbakening
+
+De repository bevat al `src/features/challenges/challenge-registry.js` als bestaande canonieke owner voor Challenge-definities. De precieze relatie tussen Challenges en Quests is nog niet onderzocht en besloten. Er wordt daarom nu niet besloten om deze registry samen te voegen, te vervangen, uit te breiden of ernaast een tweede registry te maken.
+
+De Quest Engine is als verantwoordelijkheid goedgekeurd, maar dit besluit legt nog geen nieuwe fysieke module, map, service, API, event-schema, opslagmodel of database vast.
+
+### 10.7 Open technische punten — nog geen besluit
+
+1. **Quest Engine en Progress Engine:** de Blueprint noemt de actuele Quest-status als verantwoordelijkheid van de Quest Engine, terwijl de Progress Engine ook Quest- en objective-status onder ervaringsvoortgang noemt. De precieze grens tussen het beheren van Quest-domeinstatus en het verwerken/tonen van bredere ervaringsvoortgang moet later worden onderzocht en met de gebruiker worden besloten.
+2. **Challenges en Quests:** de relatie met `src/features/challenges/challenge-registry.js` moet eerst in de bestaande code en documentatie worden onderzocht. Er is nog geen besluit over hergebruik, uitbreiding, samenvoeging of afzonderlijke definities.
+3. De precieze representatie van Quest/objective-status, voorwaarden, beloningsverwijzingen en technische integratiecontracten blijft open.
+
+Er worden in deze stap geen technische oplossingen, API's, event-payloads, databasestructuren of fysieke mappen verzonnen of vastgelegd.
+
+### 10.8 Testbare contractrichtingen
+
+- Quest-definities en objectives kunnen volgens hun voorwaarden worden geactiveerd en voltooid.
+- Een Quest kan generieke interacties aanvragen via de Interaction Engine.
+- Een Quest kan een leeractiviteit aanvragen via de Learning Engine en de bestaande PacoGO-leerfunctionaliteit.
+- De Quest Engine dupliceert geen leertaken of inhoudelijke leerbeoordeling.
+- Quest-voltooiing wijzigt niet zelfstandig academische mastery.
+- Er wordt geen tweede Challenge-/Quest-registry geïntroduceerd voordat de bestaande Challenge-owner is onderzocht.
+- De grens tussen Quest-status en bredere ervaringsvoortgang blijft expliciet testbaar zodra die technische grens later is besloten.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen code of tests toe.

@@ -1,6 +1,6 @@
 # PacoGO Deluxe — Verantwoordelijkheden v0.1
 
-**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine en Quest Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
+**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine en Game Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
 **Belangrijk:** dit document vult geen onbesliste grenzen zelf in.
 
 ## 1. Werkwijze
@@ -185,7 +185,7 @@ Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goe
 | Interaction Engine | Generieke interactielaag voor de digitale wereld én leeractiviteiten | Precieze lifecycle, triggers, event-contracten en technische ownership |
 | Story Engine | Verhaalstructuur en verhaalvoortgang | Story-objecten, state en relatie met World/Quest |
 | Quest Engine | Missies en doelvoortgang | Objectives, prerequisites en completion contract |
-| Game Engine | Games starten en resultaten teruggeven | Relatie met bestaande gamecatalogus en runtimes |
+| Game Engine | Bestaande games vanuit Deluxe-context starten en resultaten teruggeven | Exacte technische samenwerking met Learning Engine en runtimecontracten |
 | Progress Engine | Voortgang binnen de ervaring | Strikte scheiding van academische leerprogress |
 | Event Engine | Getypeerde communicatiefeiten tussen domeinen | Event-schema, dispatch en eventuele persistence |
 | Experience Engine | Presentatieprofielen en voorkeuren | Profielmodel, selectie en opslag |
@@ -211,7 +211,7 @@ PACOGO CORE en de verantwoordelijkheid van de Learning Engine zijn door de gebru
 
 De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 
-De Story Engine is inmiddels als volgende verantwoordelijkheid door de gebruiker akkoord bevonden en is uitgewerkt in §9. De Quest Engine is daarna eveneens akkoord bevonden en is uitgewerkt in §10. Ga vervolgens verder met Game Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+De Story Engine (§9), Quest Engine (§10) en Game Engine (§11) zijn door de gebruiker akkoord bevonden. Ga vervolgens verder met Progress Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
 
 
 ## 8. Interaction Engine — verantwoordelijkheid vastgesteld
@@ -420,3 +420,80 @@ Er worden in deze stap geen technische oplossingen, API's, event-payloads, datab
 - De grens tussen Quest-status en bredere ervaringsvoortgang blijft expliciet testbaar zodra die technische grens later is besloten.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen code of tests toe.
+
+
+## 11. Game Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 5 december 2026.** De precieze technische samenwerking met de Learning Engine en de runtimecontracten zijn nog niet vastgesteld.
+
+### 11.1 Doel
+
+De Game Engine verbindt bestaande PacoGO-spellen met de PacoGO Deluxe-ervaring. Daardoor kunnen spellen vanuit een wereld, verhaal of Quest worden gestart en kan het spelresultaat terugkeren naar de aanvragende ervaring.
+
+### 11.2 Wat de Game Engine doet
+
+- Een verzoek ontvangen om vanuit een Deluxe-context een bestaand spel te starten.
+- Het gevraagde spel vinden via de bestaande canonieke gamecatalogus.
+- De bestaande game-runtime laten starten.
+- Het resultaat van de spelsessie ontvangen en teruggeven aan de aanvragende ervaring.
+- De spelervaring verbinden met de context waaruit het spel is gestart, zonder de regels van het spel over te nemen.
+
+### 11.3 Wat de Game Engine nadrukkelijk niet doet
+
+- Een tweede gamecatalogus, parallelle game-ID-naamruimte of kopieën van bestaande game-definities introduceren.
+- Unieke spelmechanieken, scoring, beurten of winvoorwaarden van bestaande spellen overnemen.
+- De bestaande Practice-functionaliteit of vraagcyclus dupliceren.
+- Zelf curriculumregels, evidence, inference, mastery of academische leerprogress bepalen.
+- Quest-, Story- of World-logica overnemen.
+
+### 11.4 Bestaande canonieke owners
+
+| Verantwoordelijkheid | Bestaande owner |
+|---|---|
+| Canonieke gamecatalogus | `src/services/game-catalog.js` |
+| Practice-facade en gedeelde vraagcyclus | `src/features/practice/` |
+| Bestaande spelruntimes en unieke spelregels | De bestaande individuele game-implementaties |
+| Bestaande gedeelde practice-game-shell | `src/features/practice/practice-game-template.js` — kandidaat voor hergebruik; adoptie en dekking moeten nog worden onderzocht |
+| Curriculumuitvoering, evidence, inference en mastery | `pacogo-engine/` en bestaande services |
+
+De bestaande `src/features/practice/practice-domain.js` importeert en exporteert uit de canonieke gamecatalogus; dit is geen tweede catalogus. De catalogus `src/services/game-catalog.js` blijft de enige canonieke gamecatalogus.
+
+### 11.5 Verdeling van verantwoordelijkheden
+
+| Onderdeel | Verantwoordelijkheid |
+|---|---|
+| Game Engine | Een bestaand spel vanuit Deluxe-context starten en het resultaat teruggeven |
+| Learning Engine | De centrale verbinding voor leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit |
+| Gamecatalogus | Bestaande spellen vindbaar maken via `src/services/game-catalog.js` |
+| Bestaande game-runtime | Unieke spelmechanieken, scoring, beurten en winvoorwaarden uitvoeren |
+| Quest Engine | Bepalen welke rol het spelresultaat speelt bij Quest-doelen en -voorwaarden |
+| Story Engine | Narratieve context en verhaalgevolgen beheren |
+| World System | De wereld, locatie of scène waaruit het spel wordt gestart beheren |
+| Bestaande Curriculum Engine | Curriculumrelevante observaties volgens bestaande regels verwerken |
+
+### 11.6 Relatie met de Learning Engine
+
+De Learning Engine is eerder goedgekeurd als centrale verbinding voor alle leeractiviteiten, waaronder spellen. De Game Engine richt zich op het verbinden van een bestaande spelsessie met de Deluxe-context en het teruggeven van het spelresultaat.
+
+De precieze samenwerking en volgorde tussen Game Engine en Learning Engine is nog niet besloten. Er wordt niet stilzwijgend aangenomen dat de Game Engine buiten de Learning Engine om spellen start of leerresultaten verwerkt.
+
+### 11.7 Open technische punten — nog geen besluit
+
+1. Het exacte start- en resultaatcontract tussen Game Engine, Learning Engine en bestaande game-runtimes.
+2. Of en hoe `src/features/practice/practice-game-template.js` door de Deluxe-spelstart wordt hergebruikt; de bestaande afnemers en dekking moeten eerst worden gecontroleerd.
+3. Hoe een spelresultaat aan de startende Deluxe-context wordt teruggekoppeld zonder een tweede bron van waarheid te creëren.
+4. Welke spelresultaten curriculumrelevante observaties bevatten en hoe die via de bestaande Learning- en Curriculum-owners worden verwerkt.
+
+Er wordt nu geen nieuwe fysieke module, API, event-schema, opslagmodel of database vastgelegd.
+
+### 11.8 Testbare contractrichtingen
+
+- Een Deluxe-context kan een bestaand spel via de canonieke gamecatalogus opvragen.
+- De bestaande game-runtime blijft eigenaar van spelmechanieken en spelregels.
+- Het resultaat van een spelsessie kan naar de aanvragende Deluxe-context terugkeren.
+- De Game Engine introduceert geen tweede gamecatalogus of parallelle game-ID-naamruimte.
+- De samenwerking met de Learning Engine dupliceert geen Practice- of curriculumfunctionaliteit.
+- Spelresultaten worden niet automatisch gelijkgesteld aan academische mastery.
+- De gedeelde practice-game-shell wordt alleen hergebruikt wanneer de bestaande code-audit dat ondersteunt.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.

@@ -211,7 +211,7 @@ PACOGO CORE en de verantwoordelijkheid van de Learning Engine zijn door de gebru
 
 De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 
-Ga daarna verder met het volgende onderdeel van de goedgekeurde architectuurboom. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+De Story Engine is inmiddels als volgende verantwoordelijkheid door de gebruiker akkoord bevonden en is uitgewerkt in §9. Ga daarna verder met Quest Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
 
 
 ## 8. Interaction Engine — verantwoordelijkheid vastgesteld
@@ -276,5 +276,69 @@ De precieze interactie-lifecycle, het contract voor interactie-uitkomsten, de re
 - Een interactie-uitkomst kan door de juiste aanvragende owner worden geïnterpreteerd.
 - Interacties veranderen niet zelfstandig curriculumstatus of mastery.
 - Er wordt geen tweede bron van waarheid voor lessen, games, leerlingen of curriculum geïntroduceerd.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen code of tests toe.
+
+
+## 9. Story Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 5 december 2026.** De precieze technische contracten en implementatievorm zijn nog niet vastgesteld.
+
+### 9.1 Doel
+
+De Story Engine is verantwoordelijk voor de narratieve structuur en de voortgang van het verhaal binnen PacoGO Deluxe. Hij beheert hoe een verhaal zich ontwikkelt, welke verhaalmomenten plaatsvinden en welke narratieve keuzes en gevolgen daarbij horen.
+
+### 9.2 Wat de Story Engine doet
+
+- Verhalen (Story) structureren en hun narratieve voortgang beheren.
+- Hoofdstukken en verhaalsequenties (Chapter / Sequence) organiseren.
+- Verhaalmomenten (Story Beat) beheren.
+- Dialoogstappen en gespreksstructuur (Dialogue Node) beheren.
+- Narratieve keuzes (Narrative Choice) aanbieden en verwerken.
+- Verhaalvoorwaarden en narratieve gevolgen (Story Conditions & Consequences) toepassen.
+- Een World-locatie of scène kunnen refereren zonder die locatie of scène zelf te bezitten.
+- Een Quest of leeractiviteit kunnen starten/verzoeken via de daarvoor verantwoordelijke onderdelen, zonder hun werking over te nemen.
+
+### 9.3 Wat de Story Engine nadrukkelijk niet doet
+
+- Worlds, locaties, scènes, scene-entiteiten of objecten beheren; dat hoort bij het World System.
+- Generieke handelingen en interactiemechanieken verwerken; dat hoort bij de Interaction Engine.
+- Quest-definities, objectives of Quest-voortgang beheren; dat hoort bij de Quest Engine.
+- Leeractiviteiten inhoudelijk uitvoeren of beoordelen; dat verloopt via de Learning Engine en de bestaande PacoGO-leerowners.
+- Curriculumregels, evidence, inference, mastery of academische leerprogress bepalen; dat blijft bij de bestaande Curriculum Engine en services.
+- Verhaalvoortgang gelijkstellen aan academische leerbeheersing.
+
+### 9.4 Verdeling van verantwoordelijkheden
+
+| Onderdeel | Verantwoordelijkheid |
+|---|---|
+| Story Engine | Verhaalstructuur, hoofdstukken/sequenties, verhaalmomenten, dialogen, narratieve keuzes en verhaalgevolgen |
+| World System | Worlds, locaties, scènes en de omgeving waarin het verhaal zich afspeelt |
+| Interaction Engine | Generieke interacties en handelingen verwerken |
+| Quest Engine | Missies, objectives en Quest-voortgang beheren |
+| Learning Engine | Een gevraagde leeractiviteit verbinden met de bestaande PacoGO-leerfunctionaliteit |
+| Bestaande Curriculum Engine | Curriculumrelevante observaties, evidence, inference en mastery volgens bestaande regels verwerken |
+
+Voorbeeld: tijdens een ruimtemissie kan het verhaal een ontmoeting en dialoog met een personage presenteren. De leerling kiest of hij helpt of eerst onderzoekt. De Story Engine verwerkt de narratieve keuze en het gevolg voor het verhaal. Het verhaal kan daarna een Quest of leeractiviteit aanvragen. De locatie zelf blijft eigendom van het World System; de Quest- en leerlogica blijven bij hun eigen onderdelen.
+
+### 9.5 Voortgang en leerstatus
+
+De positie in een verhaal en de gevolgen van narratieve keuzes behoren tot de ervaringsvoortgang. Ze zijn geen bewijs van academische beheersing en mogen de bestaande curriculumstatus of mastery niet zelfstandig wijzigen.
+
+### 9.6 Bestaande owners en technische afbakening
+
+In de huidige repository-audit is geen afzonderlijke bestaande Story Engine-owner vastgesteld. De Story Engine is daarom een verantwoordelijkheid in de goedgekeurde Deluxe-architectuur, maar dit besluit legt nog geen nieuwe fysieke map, module, service, API, event-schema, opslagmodel of database vast.
+
+### 9.7 Open technische punten — nog geen besluit
+
+De precieze technische relatie met World, Quest, Interaction en Learning Engine, de representatie van verhaalvoortgang en de manier waarop verhaalvoorwaarden en gevolgen worden geëvalueerd, moeten later worden uitgewerkt. Er worden in deze stap geen technische contracten of opslagstructuren verzonnen of vastgelegd.
+
+### 9.8 Testbare contractrichtingen
+
+- Verhaalstructuur en narratieve voortgang kunnen afzonderlijk worden beheerd.
+- Een Story kan naar een World-locatie of scène verwijzen zonder die te beheren.
+- Een Story kan een Quest of leeractiviteit aanvragen zonder de domeinlogica daarvan over te nemen.
+- Narratieve keuzes en gevolgen beïnvloeden verhaalvoortgang, niet zelfstandig academische mastery.
+- De Story Engine dupliceert geen World-, Interaction-, Quest-, Learning- of Curriculum-eigenaarschap.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen code of tests toe.

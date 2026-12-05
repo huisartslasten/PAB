@@ -51,7 +51,9 @@ De SHA uit een vorige handoff is uitsluitend een historische referentie. Control
 - Milo is een mogelijke toekomstige hond/vriend; hij is nog niet ontworpen.
 - De gebruiker wil eerst de structuur, daarna verantwoordelijkheden en daarna Paco ontwerpen.
 - De verantwoordelijkheid van PACOGO CORE is op 23 november 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`.
+- De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd: generieke interacties in zowel de digitale wereld als leeractiviteiten, met vakspecifieke betekenis en beoordeling bij de betreffende leeractiviteit.
 - De verantwoordelijkheid van de Learning Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`.
+- De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`: een generieke interactielaag voor zowel de digitale wereld als interactieve leeractiviteiten, met vakspecifieke beoordeling bij de betreffende leeractiviteit.
 - De bestaande technische Blueprint v0.1 blijft behouden als gedetailleerde audit/baseline.
 
 ## 5. Wat is nog niet besloten of gebouwd?
@@ -72,6 +74,7 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 - De bestaande Deluxe-documentatie bevat de index, Masterplan, architectuurboom, verantwoordelijkhedenregister, Character System-richting, Design System-scope, technologiebesluitenregister, implementatieplan, changelog en deze handoff.
 - Op 23 november 2026 is PACOGO CORE uitgewerkt en akkoord bevonden.
 - Op 5 december 2026 is de Learning Engine uitgewerkt en akkoord bevonden als centrale verbinding voor alle leeractiviteiten, via de bestaande PacoGO-leerfunctionaliteit. De volledige afbakening staat in `02_RESPONSIBILITIES.md`; de beslissing staat in `07_CHANGELOG.md`.
+- Op 5 december 2026 is ook de Interaction Engine goedgekeurd als generieke interactielaag voor zowel de digitale wereld als leeractiviteiten (bijvoorbeeld een taart snijden bij breuken). De generieke handeling hoort bij Interaction Engine; vakspecifieke betekenis en beoordeling blijven bij de betreffende leeractiviteit. De volledige afbakening staat in `02_RESPONSIBILITIES.md`.
 - De exacte technische contracten en de relatie tussen Content, Activity en Task zijn nog open. Controleer eerst de bestaande les-, practice- en curriculum-modellen; verzin of implementeer hiervoor nog geen nieuw contract.
 - Alleen documentatiebestanden zijn gewijzigd. Er is geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd. Er wordt geen groene teststatus geclaimd.
@@ -79,11 +82,11 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom.**
+**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Story Engine.**
 
-PACOGO CORE en Learning Engine zijn als verantwoordelijkheden goedgekeurd. De Learning Engine is de centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit; hij neemt de bestaande leer-, curriculum- of beoordelingslogica niet over.
+PACOGO CORE, Learning Engine en Interaction Engine zijn als verantwoordelijkheden goedgekeurd. De Learning Engine is de centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit; hij neemt de bestaande leer-, curriculum- of beoordelingslogica niet over. De Interaction Engine is de generieke interactielaag voor zowel de digitale wereld als interactieve leeractiviteiten; hij neemt de vakspecifieke betekenis en beoordeling niet over.
 
-De volgende stap is het volgende onderdeel in de goedgekeurde architectuurboom. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
+De volgende stap is de Story Engine, het volgende onderdeel in de goedgekeurde architectuurboom. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
 - doel;
 - wat het onderdeel wel doet;
 - wat het niet doet;

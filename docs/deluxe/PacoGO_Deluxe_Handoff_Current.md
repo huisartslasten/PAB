@@ -52,6 +52,7 @@ De SHA uit een vorige handoff is uitsluitend een historische referentie. Control
 - De gebruiker wil eerst de structuur, daarna verantwoordelijkheden en daarna Paco ontwerpen.
 - De verantwoordelijkheid van PACOGO CORE is op 23 november 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`.
 - De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd: generieke interacties in zowel de digitale wereld als leeractiviteiten, met vakspecifieke betekenis en beoordeling bij de betreffende leeractiviteit.
+- De verantwoordelijkheid van de Progress Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd: brede ervaringsvoortgang, gescheiden van academische leerprogress.
 - De verantwoordelijkheid van de Learning Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`.
 - De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`: een generieke interactielaag voor zowel de digitale wereld als interactieve leeractiviteiten, met vakspecifieke beoordeling bij de betreffende leeractiviteit.
 - De bestaande technische Blueprint v0.1 blijft behouden als gedetailleerde audit/baseline.
@@ -79,16 +80,18 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 - Op 5 december 2026 is de Quest Engine goedgekeurd als eigenaar van missies en doelvoortgang. Een Quest kan de Interaction Engine en Learning Engine inschakelen, maar neemt hun verantwoordelijkheden niet over.
 - Op 5 december 2026 is de Game Engine goedgekeurd als verbinding tussen bestaande PacoGO-spellen en de Deluxe-context. De bestaande `src/services/game-catalog.js` en individuele game-runtimes blijven canoniek; er komt geen tweede catalogus. De precieze samenwerking met de Learning Engine en de start-/resultaatcontracten blijven open.
 - De exacte technische contracten en de relatie tussen Content, Activity en Task zijn nog open. Controleer eerst de bestaande les-, practice- en curriculum-modellen; verzin of implementeer hiervoor nog geen nieuw contract.
+- De technische invulling van ervaringsvoortgang (opslag, synchronisatie, aanlevering en aggregatie) is nog open; introduceer geen nieuwe opslag of algemeen leerlingvoortgangssysteem zonder afzonderlijk ontwerp en akkoord.
 - Alleen documentatiebestanden zijn gewijzigd. Er is geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd. Er wordt geen groene teststatus geclaimd.
-- De verhouding tussen Quest Engine-status en Progress Engine-ervaringsvoortgang is nog open. Ook de relatie tussen Quests en de bestaande `src/features/challenges/challenge-registry.js` is nog niet onderzocht/besloten. Geen van beide punten mag stilzwijgend worden ingevuld.
+- De grens tussen Quest Engine-status en Progress Engine-ervaringsvoortgang is vastgesteld: Quest Engine beheert de actuele Quest/objective-status; Progress Engine mag die status alleen gebruiken voor een breder overzicht. De relatie tussen Quests en de bestaande `src/features/challenges/challenge-registry.js` is nog niet onderzocht/besloten en mag niet stilzwijgend worden ingevuld.
+- De technische opslag, synchronisatie, aanlevering en aggregatie van ervaringsvoortgang zijn nog niet besloten.
 - De actuele branch-HEAD moet vóór verder technisch werk opnieuw worden gecontroleerd; gebruik geen SHA uit een eerdere handoff als actuele status.
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Progress Engine.**
+**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Event Engine.**
 
-PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine en Game Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
+PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine en Progress Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
 - doel;
 - wat het onderdeel wel doet;
 - wat het niet doet;
@@ -100,7 +103,7 @@ PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine en 
 
 Bespreek onduidelijkheden met de gebruiker. Leg besluiten pas vast na akkoord.
 
-Bij de uitwerking van Quest Engine zijn de grens met Progress Engine en de relatie met `challenge-registry.js` expliciet opengehouden. Onderzoek die punten pas wanneer ze aan de beurt zijn; verzin geen oplossing.
+De grens tussen Quest Engine en Progress Engine is inmiddels vastgesteld: Quest Engine beheert de actuele Quest/objective-status; Progress Engine mag deze status gebruiken in een breder ervaringsvoortgangsoverzicht, maar beheert of wijzigt haar niet. De relatie met `src/features/challenges/challenge-registry.js` blijft open en moet eerst worden onderzocht.
 
 Daarna volgen de overige onderdelen van de architectuurboom en later het generieke Character System en het ontwerp van Paco als eerste character. Milo blijft voor later.
 

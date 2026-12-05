@@ -43,3 +43,14 @@
 - De precieze lifecycle, technische contracten, event-schema's en fysieke implementatie blijven open; er is geen nieuwe module of API besloten.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+
+## 2026-12-05 — Story Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Story Engine goedgekeurd als eigenaar van de narratieve structuur en verhaalvoortgang.
+- Vastgelegd: Story, Chapter/Sequence, Story Beat, Dialogue Node, Narrative Choice en Story Conditions & Consequences.
+- De Story Engine kan naar World-locaties/scènes verwijzen en Quest- of leeractiviteiten aanvragen, maar neemt hun eigenaarschap en werking niet over.
+- Verhaalvoortgang blijft ervaringsvoortgang en wordt niet gelijkgesteld aan academische mastery.
+- De precieze technische contracten, fysieke module, API's en opslag blijven open; er is geen implementatiebesluit genomen.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

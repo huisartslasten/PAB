@@ -82,11 +82,9 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Story Engine.**
+**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Quest Engine.**
 
-PACOGO CORE, Learning Engine en Interaction Engine zijn als verantwoordelijkheden goedgekeurd. De Learning Engine is de centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit; hij neemt de bestaande leer-, curriculum- of beoordelingslogica niet over. De Interaction Engine is de generieke interactielaag voor zowel de digitale wereld als interactieve leeractiviteiten; hij neemt de vakspecifieke betekenis en beoordeling niet over.
-
-De volgende stap is de Story Engine, het volgende onderdeel in de goedgekeurde architectuurboom. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
+PACOGO CORE, Learning Engine, Interaction Engine en Story Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
 - doel;
 - wat het onderdeel wel doet;
 - wat het niet doet;

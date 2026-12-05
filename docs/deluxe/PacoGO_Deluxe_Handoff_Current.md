@@ -75,16 +75,19 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 - Op 23 november 2026 is PACOGO CORE uitgewerkt en akkoord bevonden.
 - Op 5 december 2026 is de Learning Engine uitgewerkt en akkoord bevonden als centrale verbinding voor alle leeractiviteiten, via de bestaande PacoGO-leerfunctionaliteit. De volledige afbakening staat in `02_RESPONSIBILITIES.md`; de beslissing staat in `07_CHANGELOG.md`.
 - Op 5 december 2026 is ook de Interaction Engine goedgekeurd als generieke interactielaag voor zowel de digitale wereld als leeractiviteiten (bijvoorbeeld een taart snijden bij breuken). De generieke handeling hoort bij Interaction Engine; vakspecifieke betekenis en beoordeling blijven bij de betreffende leeractiviteit. De volledige afbakening staat in `02_RESPONSIBILITIES.md`.
+- Op 5 december 2026 is de Story Engine goedgekeurd als eigenaar van narratieve structuur en verhaalvoortgang.
+- Op 5 december 2026 is de Quest Engine goedgekeurd als eigenaar van missies en doelvoortgang. Een Quest kan de Interaction Engine en Learning Engine inschakelen, maar neemt hun verantwoordelijkheden niet over.
 - De exacte technische contracten en de relatie tussen Content, Activity en Task zijn nog open. Controleer eerst de bestaande les-, practice- en curriculum-modellen; verzin of implementeer hiervoor nog geen nieuw contract.
 - Alleen documentatiebestanden zijn gewijzigd. Er is geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd. Er wordt geen groene teststatus geclaimd.
+- De verhouding tussen Quest Engine-status en Progress Engine-ervaringsvoortgang is nog open. Ook de relatie tussen Quests en de bestaande `src/features/challenges/challenge-registry.js` is nog niet onderzocht/besloten. Geen van beide punten mag stilzwijgend worden ingevuld.
 - De actuele branch-HEAD moet vóór verder technisch werk opnieuw worden gecontroleerd; gebruik geen SHA uit een eerdere handoff als actuele status.
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Quest Engine.**
+**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Game Engine.**
 
-PACOGO CORE, Learning Engine, Interaction Engine en Story Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
+PACOGO CORE, Learning Engine, Interaction Engine, Story Engine en Quest Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
 - doel;
 - wat het onderdeel wel doet;
 - wat het niet doet;
@@ -96,7 +99,9 @@ PACOGO CORE, Learning Engine, Interaction Engine en Story Engine zijn als verant
 
 Bespreek onduidelijkheden met de gebruiker. Leg besluiten pas vast na akkoord.
 
-Daarna volgt het generieke Character System en het ontwerp van Paco als eerste character. Milo blijft voor later.
+Bij de uitwerking van Quest Engine zijn de grens met Progress Engine en de relatie met `challenge-registry.js` expliciet opengehouden. Onderzoek die punten pas wanneer ze aan de beurt zijn; verzin geen oplossing.
+
+Daarna volgen de overige onderdelen van de architectuurboom en later het generieke Character System en het ontwerp van Paco als eerste character. Milo blijft voor later.
 
 ## 8. Communicatiestijl
 

@@ -22,3 +22,13 @@
 - Volgende uitwerking: Engine Layer, te beginnen met de Learning Engine.
 - Alleen documentatie gewijzigd; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt dus geen groene teststatus geclaimd.
+
+## 2026-12-05 — Learning Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Learning Engine goedgekeurd als centrale verbinding voor alle leeractiviteiten: gewone lessen, oefeningen, spellen en opdrachten in de Deluxe-wereld.
+- Vastgelegd dat de Learning Engine bestaande PacoGO-leerfunctionaliteit orkestreert en geen tweede leer-, curriculum-, oefen- of beoordelingssysteem vormt.
+- Bestaande owners blijven leidend: `src/features/lessons/`, `src/features/practice/`, `src/services/game-catalog.js`, `pacogo-engine/` en bestaande services.
+- Expliciet vastgelegd dat Quest-/ervaringsvoortgang niet gelijkstaat aan academische mastery.
+- De precieze technische contracten en de relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
+- Alleen documentatie gewijzigd; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

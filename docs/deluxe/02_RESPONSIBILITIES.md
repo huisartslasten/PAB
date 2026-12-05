@@ -182,7 +182,7 @@ Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goe
 | Onderdeel | Voorlopige focus | Nog vast te stellen |
 |---|---|---|
 | Learning Engine | Leeractiviteiten starten en verbinden met bestaande leerowners | Exacte facade/contracten en grenzen |
-| Interaction Engine | Herbruikbare interactiemechanieken | Lifecycle, triggers, events en ownership |
+| Interaction Engine | Generieke interactielaag voor de digitale wereld én leeractiviteiten | Precieze lifecycle, triggers, event-contracten en technische ownership |
 | Story Engine | Verhaalstructuur en verhaalvoortgang | Story-objecten, state en relatie met World/Quest |
 | Quest Engine | Missies en doelvoortgang | Objectives, prerequisites en completion contract |
 | Game Engine | Games starten en resultaten teruggeven | Relatie met bestaande gamecatalogus en runtimes |
@@ -212,3 +212,69 @@ PACOGO CORE en de verantwoordelijkheid van de Learning Engine zijn door de gebru
 De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 
 Ga daarna verder met het volgende onderdeel van de goedgekeurde architectuurboom. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+
+
+## 8. Interaction Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 5 december 2026.** De precieze technische contracten en implementatievorm zijn nog niet vastgesteld.
+
+### 8.1 Doel
+
+De Interaction Engine is de generieke interactielaag van PacoGO Deluxe. Hij maakt herbruikbare interacties mogelijk in zowel de digitale wereld van Paco als binnen leeractiviteiten, ongeacht het schoolvak of de specifieke ervaring.
+
+De Interaction Engine is dus niet uitsluitend bedoeld voor personages, scènes of objecten in de wereld. Ook een interactieve breukenopdracht — bijvoorbeeld een taart in gelijke stukken snijden — valt binnen dit uitgangspunt.
+
+### 8.2 Wat de Interaction Engine doet
+
+- Generieke interactiemechanieken beschikbaar maken die op verschillende plekken in PacoGO Deluxe gebruikt kunnen worden.
+- Interacties verwerken zoals activeren/selecteren, aanraken, onderzoeken, slepen/neerzetten, oppakken/verzamelen, gebruiken/combineren, keuzes maken en gesprekken starten.
+- Ook meer specifieke handelingen ondersteunen wanneer die als generieke interactie kunnen worden aangeboden, zoals een visuele snijbeweging bij een taartmodel.
+- Het verloop van een interactie en de uitkomst ervan afhandelen en beschikbaar maken aan het onderdeel dat de interactie gebruikt.
+
+### 8.3 Wat de Interaction Engine nadrukkelijk niet doet
+
+- Zelf bepalen wat een interactie inhoudelijk betekent binnen een specifiek schoolvak of een specifieke opdracht.
+- Zelf bepalen of een leerling een antwoord goed heeft of een leerdoel beheerst.
+- Curriculumregels, evidence, inference, mastery of academische voortgang overnemen.
+- De domeinregels van een specifiek spel, verhaal, Quest of leeractiviteit overnemen.
+- Een tweede leer-, content-, game- of curriculumregistratie introduceren.
+
+### 8.4 Verdeling van verantwoordelijkheden
+
+| Onderdeel | Verantwoordelijkheid |
+|---|---|
+| Interaction Engine | De generieke handeling en het interactieverloop verwerken en de uitkomst beschikbaar maken |
+| Learning Engine | De interactie verbinden met de juiste bestaande leeractiviteit en leerfunctionaliteit |
+| Betreffende leeractiviteit / bestaande leerowner | De vakspecifieke betekenis en inhoudelijke juistheid bepalen |
+| Bestaande Curriculum Engine | Curriculumrelevante observaties volgens de bestaande regels verwerken |
+
+Voorbeeld: bij een breukenopdracht kan de Interaction Engine de snijhandeling op een taart verwerken. De breukenactiviteit bepaalt of de taart in vier gelijke delen is verdeeld. Curriculumrelevante observaties blijven via de bestaande curriculumvoorzieningen lopen.
+
+### 8.5 Reikwijdte
+
+Dezelfde generieke interactielaag kan worden gebruikt door onder meer:
+- objecten, personages en scènes in de Deluxe-wereld;
+- interactieve rekenopdrachten, zoals breuken visueel verdelen;
+- andere interactieve leeractiviteiten, bijvoorbeeld slepen, ordenen, draaien of combineren.
+
+Dit legt de brede verantwoordelijkheid vast, maar schrijft nog geen concrete lijst van verplichte interactietypen of implementatietechniek voor.
+
+### 8.6 Bestaande owners en technische afbakening
+
+De bestaande `src/components/design-system.js` bevat generieke UI-primitieven. Die zijn bouwstenen voor de interface, maar zijn niet vastgesteld als owner van de betekenis en afhandeling van generieke wereld- en leerinteracties.
+
+Op basis van de huidige audit is geen bestaande generieke Interaction Engine-owner vastgesteld. De goedgekeurde verantwoordelijkheid beslist nog niet over een nieuwe fysieke module, map, API, event-schema of opslagmodel.
+
+### 8.7 Open technische punten — nog geen besluit
+
+De precieze interactie-lifecycle, het contract voor interactie-uitkomsten, de relatie met bestaande UI-primitieven en de aansluiting op de Learning Engine moeten in een volgende technische uitwerking worden onderzocht. Er worden nu geen nieuwe API's, event-payloads, databasestructuren of fysieke mappen vastgelegd.
+
+### 8.8 Testbare contractrichtingen
+
+- Dezelfde generieke interactiemechanieken kunnen door de wereld én door leeractiviteiten worden gebruikt.
+- De Interaction Engine verwerkt de handeling, maar neemt de vakspecifieke beoordeling niet over.
+- Een interactie-uitkomst kan door de juiste aanvragende owner worden geïnterpreteerd.
+- Interacties veranderen niet zelfstandig curriculumstatus of mastery.
+- Er wordt geen tweede bron van waarheid voor lessen, games, leerlingen of curriculum geïntroduceerd.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen code of tests toe.

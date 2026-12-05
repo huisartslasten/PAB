@@ -77,6 +77,7 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 - Op 5 december 2026 is ook de Interaction Engine goedgekeurd als generieke interactielaag voor zowel de digitale wereld als leeractiviteiten (bijvoorbeeld een taart snijden bij breuken). De generieke handeling hoort bij Interaction Engine; vakspecifieke betekenis en beoordeling blijven bij de betreffende leeractiviteit. De volledige afbakening staat in `02_RESPONSIBILITIES.md`.
 - Op 5 december 2026 is de Story Engine goedgekeurd als eigenaar van narratieve structuur en verhaalvoortgang.
 - Op 5 december 2026 is de Quest Engine goedgekeurd als eigenaar van missies en doelvoortgang. Een Quest kan de Interaction Engine en Learning Engine inschakelen, maar neemt hun verantwoordelijkheden niet over.
+- Op 5 december 2026 is de Game Engine goedgekeurd als verbinding tussen bestaande PacoGO-spellen en de Deluxe-context. De bestaande `src/services/game-catalog.js` en individuele game-runtimes blijven canoniek; er komt geen tweede catalogus. De precieze samenwerking met de Learning Engine en de start-/resultaatcontracten blijven open.
 - De exacte technische contracten en de relatie tussen Content, Activity en Task zijn nog open. Controleer eerst de bestaande les-, practice- en curriculum-modellen; verzin of implementeer hiervoor nog geen nieuw contract.
 - Alleen documentatiebestanden zijn gewijzigd. Er is geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd. Er wordt geen groene teststatus geclaimd.
@@ -85,7 +86,7 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Game Engine.**
+**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Progress Engine.**
 
 PACOGO CORE, Learning Engine, Interaction Engine, Story Engine en Quest Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
 - doel;

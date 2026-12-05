@@ -78,3 +78,15 @@
 - Hergebruik van `src/features/practice/practice-game-template.js` blijft afhankelijk van een nadere controle van bestaande afnemers en dekking.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+
+## 2026-12-05 — Progress Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Progress Engine goedgekeurd als eigenaar van de brede ervaringsvoortgang binnen PacoGO Deluxe.
+- Vastgelegd: bezochte scènes/locaties, verzamelde objecten, verhaalpositie, deelname aan spellen, ervaringsbeloningen en achievements.
+- De Quest Engine blijft eigenaar van de actuele Quest- en objective-status. De Progress Engine mag die status gebruiken voor een breder ervaringsvoortgangsoverzicht, maar neemt het beheer niet over.
+- Academische leerprogress — curriculum evidence, inference, mastery, next learning action en learner curriculum state — blijft bij `pacogo-engine/` en bestaande services.
+- Expliciet vastgelegd dat geen tweede algemeen leerlingvoortgangssysteem wordt geïntroduceerd.
+- Technische opslag, synchronisatie, aanlevering en aggregatie blijven open; er is geen nieuwe module, API, event-schema of database besloten.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

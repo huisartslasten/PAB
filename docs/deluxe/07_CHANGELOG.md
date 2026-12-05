@@ -32,3 +32,14 @@
 - De precieze technische contracten en de relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 - Alleen documentatie gewijzigd; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+
+## 2026-12-05 — Interaction Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Interaction Engine goedgekeurd als generieke interactielaag voor PacoGO Deluxe: zowel voor Paco en de digitale wereld als voor interacties binnen leeractiviteiten, waaronder bijvoorbeeld het verdelen/snijden van een taart bij breuken.
+- Vastgelegd dat de Interaction Engine de generieke handeling en het interactieverloop verwerkt; de betreffende leeractiviteit blijft verantwoordelijk voor vakspecifieke betekenis en inhoudelijke beoordeling.
+- De Interaction Engine neemt geen curriculumregels, evidence, inference, mastery of academische leerprogress over.
+- De bestaande UI-primitieven in `src/components/design-system.js` zijn niet aangemerkt als owner van generieke interactiesemantiek.
+- De precieze lifecycle, technische contracten, event-schema's en fysieke implementatie blijven open; er is geen nieuwe module of API besloten.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

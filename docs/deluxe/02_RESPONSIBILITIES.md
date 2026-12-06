@@ -1,6 +1,6 @@
 # PacoGO Deluxe — Verantwoordelijkheden v0.1
 
-**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine en Experience Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
+**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine, Experience Engine en Content System door gebruiker akkoord; overige onderdelen nog uit te werken.  
 **Belangrijk:** dit document vult geen onbesliste grenzen zelf in.
 
 ## 1. Werkwijze
@@ -189,7 +189,7 @@ Onderstaande omschrijvingen zijn voorlopige domeinrichtingen op basis van de goe
 | Progress Engine | Brede ervaringsvoortgang bijhouden en inzichtelijk maken | Ervaringsstatus gebruiken zonder Quest-status over te nemen of academische leerprogress te dupliceren |
 | Event Engine | Getypeerde communicatiefeiten tussen domeinen | Event-schema, dispatch en eventuele persistence |
 | Experience Engine | Presentatieprofielen en voorkeuren | Profielmodel, selectie en opslag |
-| Content System | Herbruikbare leer- en ervaringsinhoud | Relatie Content, Activity, Task en bestaande lesson-modellen |
+| Content System | Herbruikbare content- en activiteitendefinities ordenen en contextoverschrijdend hergebruik ondersteunen | Technische relatie Content Definition, Activity Definition, Task Model/Instance en bestaande owners |
 | World System | Worlds, locations, scenes, objects en environment | Model, runtime en scene state |
 | Character System | Herbruikbare basis voor Paco en latere personages | Character profile, model, rigging, animation en audio |
 | Authoring System | Editors voor het samenstellen van content en scènes | Welke editors eerst nodig zijn en wie ze gebruikt |
@@ -731,3 +731,114 @@ De voorbeelden en categorieën uit de Blueprint zijn scopevoorbeelden, geen defi
 - De Experience Engine hergebruikt bestaande UI-bouwstenen en introduceert geen tweede Design System.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.
+
+
+## 15. Content System — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 6 december 2026.** De conceptuele verantwoordelijkheid en grenzen zijn vastgesteld; de precieze technische contracten, registratiestructuur en implementatievorm blijven open.
+
+### 15.1 Doel
+
+Het Content System ordent de herbruikbare content- en activiteitendefinities die PacoGO Deluxe vanuit verschillende ervaringen kan gebruiken. Het zorgt ervoor dat dezelfde onderliggende content of activiteit vanuit bijvoorbeeld een Lesson-, Story- of Quest-context kan worden aangeroepen, zonder afzonderlijke kopieën van die inhoud of activiteit te maken.
+
+Het Content System is een functionele verantwoordelijkheid binnen de goedgekeurde architectuurboom. Dit akkoord besluit niet tot een nieuwe fysieke module, centrale database, universele registry of monolithisch contentsysteem.
+
+### 15.2 Conceptuele scheiding
+
+De volgende begrippen blijven onderscheiden:
+
+| Begrip | Betekenis | Canonieke verantwoordelijkheid |
+|---|---|---|
+| Content Definition | Wat de inhoud is, bijvoorbeeld een vraag, antwoord, tekst, afbeelding of uitleg | De bestaande domeinowner van die inhoud |
+| Activity Definition | Wat de leerling met de inhoud doet en welke activiteit wordt uitgevoerd | Learning-domein en de betreffende bestaande activiteit-/runtime-owner |
+| Task Model | De curriculumtaak en de relatie met skill, development, claim en beoogde evidence | Bestaande Curriculum Engine |
+| Task Instance | Een concrete uitvoering/instantie van een curriculumtaak | Bestaande Curriculum Engine en bijbehorende runtimecontracten |
+| Interaction | De generieke handeling en het interactieverloop | Interaction Engine |
+| Presentation / Context | Hoe en vanuit welke ervaring de inhoud of activiteit wordt aangeboden | De betreffende Experience-, Story-, Quest- of andere presentatie-owner |
+
+Deze scheiding is conceptueel vastgesteld. Zij definieert nog geen nieuw technisch objectmodel, API, event-payload of opslagstructuur.
+
+### 15.3 Wat het Content System doet
+
+- De samenhang tussen herbruikbare Content Definitions en Activity Definitions bewaken.
+- Contextoverschrijdend hergebruik van dezelfde content of activiteit ondersteunen.
+- Duidelijk houden welke bestaande domeinowner de inhoud, activiteit of uitvoering beheert.
+- De inhoudelijke activiteit onderscheiden van de curriculumtaak die eraan gekoppeld kan zijn.
+- Voorkomen dat Lessons, Stories, Quests of andere ervaringen eigen kopieën van dezelfde onderliggende content of activiteit gaan beheren.
+- De bestaande stabiele PacoGO-oefenidentiteit en het bouwprotocol als uitgangspunt respecteren wanneer het om oefeningen gaat.
+
+### 15.4 Wat het Content System nadrukkelijk niet doet
+
+- Een tweede Lessons-, Questions & Answers-, Flashcards-, Tests-, Practice- of Game-systeem introduceren.
+- De bestaande inhoudelijke owners vervangen of hun inhoud dupliceren.
+- Zelf curriculumdoelen, Skills, Developments, Claims, Task Models, Task Instances, Evidence, Inference of Mastery beheren.
+- De Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine of Experience Engine overnemen.
+- Verhaalstructuur, dialogen, Quest-objectives, spelregels of generieke interactiemechanieken beheren.
+- Alle bestaande inhoud vooraf omzetten naar één nieuw universeel formaat.
+- Zonder aangetoonde noodzaak een centrale database, registry, API of fysieke module introduceren.
+
+### 15.5 Bestaande canonieke owners
+
+| Inhoud / verantwoordelijkheid | Bestaande owner |
+|---|---|
+| Lessen, lesvragen, antwoorden en lesworkflows | `src/features/lessons/` |
+| Practice-facade, vraagcyclus en bestaande oefenruntimes | `src/features/practice/` |
+| Learning Material-elementen en leerstofkaarten | `src/features/learning-material/`, `src/services/learning-content-service.js` en bestaande learning-topic-services |
+| Canonieke gamecatalogus | `src/services/game-catalog.js` |
+| Bestaande Challenges | `src/features/challenges/challenge-registry.js` |
+| Curriculumtaken, Task Models/Instances en curriculumuitvoering | `pacogo-engine/` en bestaande curriculumservices |
+| Verhaalinhoud, dialogen en narratieve structuur | Story Engine-verantwoordelijkheid |
+| Quest-definities en objectives | Quest Engine-verantwoordelijkheid |
+| Generieke interacties | Interaction Engine-verantwoordelijkheid |
+| Presentatie en contextuele vormgeving | De betreffende Experience-/domeinowner |
+
+Deze owners blijven leidend. De tabel introduceert geen nieuwe technische eigenaar en beslist niet dat alle genoemde domeinen één fysieke registry moeten delen.
+
+### 15.6 Hergebruik vanuit meerdere contexten
+
+Dezelfde Content Definition of Activity Definition mag vanuit meerdere contexten worden gebruikt, waaronder:
+
+- Lesson-context: de activiteit wordt aangeboden als onderdeel van een gewone les of oefenroute.
+- Story-context: de activiteit wordt ingebed in een narratieve situatie.
+- Quest-context: de activiteit wordt ingezet als onderdeel van een missie of objective.
+
+De context mag eigen framing, introductie, instructie, presentatie en gevolgen toevoegen. De onderliggende content, activiteit en eventuele curriculumtaak worden niet als onafhankelijke kopieën geforkt.
+
+De aanroepende context blijft eigenaar van haar eigen voortgang:
+- Story Engine beheert verhaalstructuur en verhaalvoortgang.
+- Quest Engine beheert Quest-definities, objectives en Quest-status.
+- De bestaande leerowner voert de activiteit uit en verzorgt de inhoudelijke beoordeling.
+- De bestaande Curriculum Engine verwerkt curriculumrelevante observaties volgens de bestaande regels.
+
+Niet iedere dialoog, verhaalelement of wereldinteractie is automatisch een leeractiviteit of curriculumtaak.
+
+### 15.7 Stabiele oefenidentiteit
+
+Het bestaande `docs/curriculum/PacoGO_Exercise_Build_Protocol_v0.1.md` vereist voor PacoGO-oefeningen een stabiele, domeinoverstijgende PacoGO-oefen-ID. Die ID is onafhankelijk van kerndoel, tussendoel, skill, groep, oefentype en Learning Interface. Curriculumrelaties kunnen veranderen zonder dat de stabiele oefenidentiteit verandert.
+
+Deze bestaande protocolregel blijft leidend. Dit besluit bepaalt niet hoe de ID technisch wordt gegenereerd, waar deze wordt geregistreerd of hoe zij precies correspondeert met een toekomstige Activity Definition.
+
+### 15.8 Open technische punten — nog geen besluit
+
+1. De precieze technische relatie tussen Content Definition, Activity Definition, Task Model en Task Instance.
+2. Hoe de bestaande stabiele PacoGO-oefen-ID wordt verbonden met een Activity Definition, zonder een tweede ID- of registry-systeem te introduceren.
+3. Welke bestaande centrale registratiestructuren en modellen hiervoor daadwerkelijk herbruikbaar zijn.
+4. Hoe verwijzingen tussen content, activiteit en curriculumtaak technisch worden vastgelegd.
+5. Welke minimale uitbreiding eventueel nodig is voor starten vanuit Lesson-, Story- en Quest-contexten.
+6. Hoe resultaten terugkeren naar de aanvragende context via de goedgekeurde Learning Engine-verantwoordelijkheid.
+
+Deze punten vereisen eerst een gerichte controle van de bestaande code en contracten. Er wordt nu geen nieuw datamodel, API-contract, event-schema, fysieke module, database of migratie besloten.
+
+### 15.9 Testbare contractrichtingen
+
+- Dezelfde onderliggende Content Definition of Activity Definition kan vanuit meerdere contexten worden gebruikt zonder inhoudelijke kopieën te creëren.
+- Een context kan eigen presentatie en framing toevoegen zonder de canonieke inhoud of activiteit te wijzigen.
+- Bestaande les-, practice-, learning-material-, game- en curriculumowners blijven canoniek.
+- Een Activity Definition wordt niet gelijkgesteld aan een curriculum Task Model of Task Instance.
+- Curriculumrelevante observaties en mastery blijven uitsluitend via de bestaande Curriculum Engine lopen.
+- Story- en Quest-voortgang blijven bij hun eigen domeinowners.
+- Een bestaande stabiele PacoGO-oefen-ID blijft onafhankelijk van curriculumdoelen, skill, groep, oefentype en Learning Interface.
+- Er wordt geen universele registry, tweede bron van waarheid of nieuwe opslaglaag geïntroduceerd zonder afzonderlijk onderzoek en akkoord.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.
+

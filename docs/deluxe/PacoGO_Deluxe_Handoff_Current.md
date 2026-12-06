@@ -56,6 +56,7 @@ De SHA uit een vorige handoff is uitsluitend een historische referentie. Control
 - De verantwoordelijkheid van de Event Engine is op 6 december 2026 expliciet door de gebruiker goedgekeurd: gedeelde, getypeerde en versieerbare eventcontracten; events zijn communicatiefeiten en geen automatische opdrachten.
 - De verantwoordelijkheid van de Experience Engine is op 6 december 2026 expliciet door de gebruiker goedgekeurd: presentatievoorkeuren en ervaringsprofielen, zonder invloed op leerinhoud, leerregels of mastery.
 - De verantwoordelijkheid van het Content System is op 6 december 2026 expliciet door de gebruiker goedgekeurd: herbruikbare Content Definitions en Activity Definitions ordenen en hergebruik vanuit meerdere contexten ondersteunen, met behoud van bestaande canonieke owners.
+- De verantwoordelijkheid van het World System is op 6 december 2026 expliciet door de gebruiker goedgekeurd: Worlds, Locations, Scenes, Scene Objects en Environment structureren en scènes op basis van definities en beschikbare ervaringsstatus laten laden en weergeven. Generieke interacties blijven bij Interaction Engine; karaktergedrag bij Character System; Story- en Quest-logica bij hun eigen engines.
 - De verantwoordelijkheid van de Learning Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`.
 - De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`: een generieke interactielaag voor zowel de digitale wereld als interactieve leeractiviteiten, met vakspecifieke beoordeling bij de betreffende leeractiviteit.
 - De bestaande technische Blueprint v0.1 blijft behouden als gedetailleerde audit/baseline.
@@ -83,6 +84,7 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 - Op 5 december 2026 is de Quest Engine goedgekeurd als eigenaar van missies en doelvoortgang. Een Quest kan de Interaction Engine en Learning Engine inschakelen, maar neemt hun verantwoordelijkheden niet over.
 - Op 5 december 2026 is de Game Engine goedgekeurd als verbinding tussen bestaande PacoGO-spellen en de Deluxe-context. De bestaande `src/services/game-catalog.js` en individuele game-runtimes blijven canoniek; er komt geen tweede catalogus. De precieze samenwerking met de Learning Engine en de start-/resultaatcontracten blijven open.
 - De conceptuele verantwoordelijkheid van het Content System is op 6 december 2026 goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`. Content Definition, Activity Definition, Task Model/Instance, Interaction en Presentation/Context zijn conceptueel onderscheiden. De precieze technische contracten en registratiestructuur blijven open; controleer eerst bestaande les-, practice-, learning-material-, game- en curriculum-modellen. Verzin of implementeer hiervoor nog geen nieuw contract.
+- De verantwoordelijkheid van het World System is op 6 december 2026 goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md` §16. Het beheert de structuur en presentatie van Worlds, Locations, Scenes, Scene Objects en Environment. Het is geen eigenaar van generieke interacties, karaktergedrag, Story-/Quest-logica of curriculumprogress. De repository-audit vond nog geen afzonderlijke bestaande World-/Scene-owner of generieke world runtime. Modellen, scene lifecycle/state, rendering, opslag en authoringrelatie blijven open.
 - Dezelfde Content Definition of Activity Definition mag vanuit Lesson-, Story- en Quest-contexten worden hergebruikt. Contextuele framing en presentatie mogen verschillen; maak geen onafhankelijke kopieën van onderliggende content, activiteit of curriculumtaak.
 - Het bestaande `docs/curriculum/PacoGO_Exercise_Build_Protocol_v0.1.md` blijft leidend voor de stabiele, domeinoverstijgende PacoGO-oefen-ID. De technische koppeling met Activity Definition is nog niet besloten.
 - De technische invulling van ervaringsvoortgang (opslag, synchronisatie, aanlevering en aggregatie) is nog open; introduceer geen nieuwe opslag of algemeen leerlingvoortgangssysteem zonder afzonderlijk ontwerp en akkoord.
@@ -95,19 +97,9 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: WORLD SYSTEM.** Het Content System is op 6 december 2026 goedgekeurd en vastgelegd; de volgende hoofdgroep na Content System in `01_ARCHITECTURE.md` is World System.
+**WORLD SYSTEM is op 6 december 2026 goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md` §16.** De volgende hoofdgroep in de goedgekeurde architectuurboom is CHARACTER SYSTEM.
 
-PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine, Experience Engine en Content System zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk nu eerst WORLD SYSTEM uit volgens de bestaande architectuurboom, met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owners, inputs, outputs, afhankelijkheden, testbare contracten en open vragen:
-- doel;
-- wat het onderdeel wel doet;
-- wat het niet doet;
-- bestaande canonieke owner;
-- inputs en outputs;
-- afhankelijkheden;
-- testbare contracten;
-- open vragen.
-
-Bespreek onduidelijkheden met de gebruiker. Leg besluiten pas vast na akkoord.
+Ga verder met het Character System volgens dezelfde werkwijze: eerst bestaande documentatie en code onderzoeken; daarna doel, wel/niet-verantwoordelijkheden, bestaande canonieke owners, inputs, outputs, afhankelijkheden, testbare contracten en open vragen uitwerken. Begin niet met Paco tekenen of implementeren. Het Character System moet generiek blijven voor meerdere personages; Paco is het eerste personage en Milo blijft voor later. Maak geen technische of visuele keuzes zonder eerst de bestaande besluiten en bronnen te controleren en de gebruiker om akkoord te vragen.
 
 De Experience Engine is goedgekeurd als eigenaar van presentatievoorkeuren en ervaringsconfiguratie. Een Experience Profile is geen leerlingidentiteit of vaardigheidsoordeel; profielwisseling mag geen leerinhoud, leerregels, evidence, mastery of bestaande voortgang wijzigen. De concrete profielen, selectie, toepassing en opslag blijven open.
 

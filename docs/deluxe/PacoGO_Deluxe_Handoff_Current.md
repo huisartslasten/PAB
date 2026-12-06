@@ -54,6 +54,7 @@ De SHA uit een vorige handoff is uitsluitend een historische referentie. Control
 - De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd: generieke interacties in zowel de digitale wereld als leeractiviteiten, met vakspecifieke betekenis en beoordeling bij de betreffende leeractiviteit.
 - De verantwoordelijkheid van de Progress Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd: brede ervaringsvoortgang, gescheiden van academische leerprogress.
 - De verantwoordelijkheid van de Event Engine is op 6 december 2026 expliciet door de gebruiker goedgekeurd: gedeelde, getypeerde en versieerbare eventcontracten; events zijn communicatiefeiten en geen automatische opdrachten.
+- De verantwoordelijkheid van de Experience Engine is op 6 december 2026 expliciet door de gebruiker goedgekeurd: presentatievoorkeuren en ervaringsprofielen, zonder invloed op leerinhoud, leerregels of mastery.
 - De verantwoordelijkheid van de Learning Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`.
 - De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`: een generieke interactielaag voor zowel de digitale wereld als interactieve leeractiviteiten, met vakspecifieke beoordeling bij de betreffende leeractiviteit.
 - De bestaande technische Blueprint v0.1 blijft behouden als gedetailleerde audit/baseline.
@@ -91,9 +92,9 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: Experience Engine.**
+**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom na de Experience Engine.**
 
-PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine en Event Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
+PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine en Experience Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
 - doel;
 - wat het onderdeel wel doet;
 - wat het niet doet;
@@ -104,6 +105,8 @@ PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Ga
 - open vragen.
 
 Bespreek onduidelijkheden met de gebruiker. Leg besluiten pas vast na akkoord.
+
+De Experience Engine is goedgekeurd als eigenaar van presentatievoorkeuren en ervaringsconfiguratie. Een Experience Profile is geen leerlingidentiteit of vaardigheidsoordeel; profielwisseling mag geen leerinhoud, leerregels, evidence, mastery of bestaande voortgang wijzigen. De concrete profielen, selectie, toepassing en opslag blijven open.
 
 De Event Engine is inmiddels goedgekeurd als eigenaar van gedeelde, getypeerde en versieerbare eventcontracten. Events zijn communicatiefeiten en geen automatische opdrachten; de producerende en consumerende domeinonderdelen blijven eigenaar van hun eigen logica en status. De definitieve schema's, dispatch, opslag en aflevergaranties blijven open; introduceer geen globale eventdatabase in het eerste prototype.
 

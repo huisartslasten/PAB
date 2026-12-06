@@ -1,6 +1,6 @@
 # PacoGO Deluxe — Verantwoordelijkheden v0.1
 
-**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine en Event Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
+**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine en Experience Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
 **Belangrijk:** dit document vult geen onbesliste grenzen zelf in.
 
 ## 1. Werkwijze
@@ -211,7 +211,7 @@ PACOGO CORE en de verantwoordelijkheden van de Learning Engine, Interaction Engi
 
 De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 
-De Story Engine (§9), Quest Engine (§10), Game Engine (§11), Progress Engine (§12) en Event Engine (§13) zijn door de gebruiker akkoord bevonden. Ga vervolgens verder met Experience Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+De Story Engine (§9), Quest Engine (§10), Game Engine (§11), Progress Engine (§12), Event Engine (§13) en Experience Engine (§14) zijn door de gebruiker akkoord bevonden. Ga vervolgens verder met het volgende onderdeel van de architectuurboom. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
 
 
 ## 8. Interaction Engine — verantwoordelijkheid vastgesteld
@@ -647,5 +647,87 @@ Conform de Technical Blueprint v0.1 wordt in de eerste prototypefase geen global
 - Eventverwerking neemt geen Quest-, Story-, Game-, Progress-, Interaction- of curriculumstatus over.
 - De bestaande leerlingidentiteit en bestaande curriculumvoorzieningen blijven canoniek.
 - De eerste prototype-uitwerking introduceert geen globale eventdatabase of niet-onderbouwde opslaginfrastructuur.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.
+
+
+## 14. Experience Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 6 december 2026.** De precieze profielnamen, profielselectie, technische toepassing en opslag zijn nog niet vastgesteld.
+
+### 14.1 Doel
+
+De Experience Engine beheert presentatievoorkeuren en ervaringsconfiguratie voor PacoGO Deluxe. Het bepaalt hoe de ervaring wordt gepresenteerd en aanvoelt, niet wat de leerling leert of inhoudelijk kan.
+
+### 14.2 Wat de Experience Engine doet
+
+- Ervaringsprofielen en bijbehorende presentatievoorkeuren beheren.
+- Visuele stijl en informatiedichtheid configureren.
+- De gewenste zichtbaarheid/prominentie van Paco configureren.
+- De intensiteit van animaties en verhaal-/avontuurbeleving configureren.
+- De hoeveelheid spelachtige vormgeving configureren.
+- De complexiteit van de interface configureren.
+- De toon en presentatie van feedback configureren.
+- De presentatie van voortgang en beloningen configureren.
+- Een expliciet gekozen profiel toepassen en wisselen mogelijk maken zonder bestaande leer- of ervaringsgegevens te verliezen.
+
+Deze scope volgt de bestaande Technical Blueprint v0.1, §4.10.
+
+### 14.3 Wat de Experience Engine nadrukkelijk niet doet
+
+- Een tweede leerlingidentiteit of leerlingregistratie introduceren.
+- De identiteit, leeftijd, curriculumpositie, vaardigheid of het leervermogen van een leerling vaststellen.
+- Op basis van een profiel leerinhoud, beschikbare leeractiviteiten of leerregels wijzigen of beperken.
+- Antwoordcorrectheid, evidence-eisen, curriculumregels, inference of mastery veranderen.
+- Lessen, leerresultaten, evidence, leerprogress of wereldstatus wissen of vervangen wanneer een profiel wordt gewijzigd.
+- De bestaande gedeelde UI-bouwstenen overnemen of dupliceren.
+- Domeinlogica van Story, Quest, Game, World, Interaction, Learning of Progress Engine overnemen.
+
+### 14.4 Profielprincipes
+
+- De voorkeur van de leerling is expliciet en kan worden gewijzigd.
+- Leeftijd kan hoogstens een suggestie beïnvloeden, maar dwingt nooit een profielkeuze af.
+- Een profielwissel mag geen lessen, voortgang, evidence of wereldstatus verliezen.
+- Dezelfde activiteit en leerregels blijven beschikbaar in alle profielen.
+- Een Experience Profile is een presentatieconfiguratie, geen leerlingidentiteit, curriculumlevel of inschatting van vaardigheid.
+
+### 14.5 Verdeling van verantwoordelijkheden
+
+| Onderdeel | Verantwoordelijkheid |
+|---|---|
+| Experience Engine | Ervaringsprofielen en presentatievoorkeuren/configuratie beheren |
+| Bestaand Design System (`src/components/design-system.js`) | Gedeelde UI-bouwstenen leveren |
+| World Model | Wereld- en scène-inhoud en -structuur beheren |
+| Story Engine | Narratieve structuur en verhaalvoortgang beheren |
+| Progress Engine | Ervaringsvoortgang beheren en inzichtelijk maken |
+| Learning Engine en bestaande leerowners | Leeractiviteiten en leerregels behouden |
+| Bestaande Curriculum Engine (`pacogo-engine/` en services) | Curriculumregels, evidence, inference, mastery en academische leerprogress beheren |
+| PACOGO CORE / bestaande leerlingvoorzieningen | Bestaande leerlingidentiteit en registratie behouden |
+
+### 14.6 Bestaande owners en technische afbakening
+
+De bestaande `src/components/design-system.js` bevat gedeelde UI-primitieven. Deze blijven bouwstenen; zij worden niet automatisch de owner van ervaringsprofielen of profielkeuze. De Experience Engine beheert de configuratie die de Deluxe-presentatie gebruikt.
+
+De bestaande repository-audit heeft geen afzonderlijke bestaande Experience Engine-owner vastgesteld. Dit akkoord bepaalt geen nieuwe fysieke map, service, profielmodel, API, opslaglocatie of synchronisatiemechanisme.
+
+### 14.7 Open technische punten — nog geen besluit
+
+- Welke concrete ervaringsprofielen worden aangeboden en of leerlingen eigen profielen kunnen samenstellen.
+- Of profielvoorkeuren per leerling, apparaat of op een andere bestaande manier worden bewaard.
+- Hoe profielkeuze en profielwijziging technisch worden toegepast.
+- Hoe de Experience Engine samenwerkt met het bestaande Design System en de bestaande pagina-/componentstructuur.
+- Hoe profielinstellingen beschikbaar zijn voor World, Story, Learning en andere presentatieconsumenten.
+
+De voorbeelden en categorieën uit de Blueprint zijn scopevoorbeelden, geen definitieve profielnamen of voorgedefinieerde profielcatalogus.
+
+### 14.8 Testbare contractrichtingen
+
+- Een Experience Profile bevat presentatievoorkeuren en geen leerlingidentiteit of vaardigheidsoordeel.
+- De leerling kan een profiel expliciet kiezen en wijzigen.
+- Een profielwissel wijzigt geen leerinhoud, activiteitbeschikbaarheid, antwoordcorrectheid, evidence-eisen of masteryregels.
+- Dezelfde leeractiviteiten en leerregels blijven beschikbaar ongeacht het gekozen profiel.
+- Een profielwissel veroorzaakt geen verlies van lessen, leerprogress, evidence of wereldstatus.
+- Leeftijd dwingt geen profiel af.
+- De Experience Engine hergebruikt bestaande UI-bouwstenen en introduceert geen tweede Design System.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.

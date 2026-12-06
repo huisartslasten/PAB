@@ -55,6 +55,7 @@ De SHA uit een vorige handoff is uitsluitend een historische referentie. Control
 - De verantwoordelijkheid van de Progress Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd: brede ervaringsvoortgang, gescheiden van academische leerprogress.
 - De verantwoordelijkheid van de Event Engine is op 6 december 2026 expliciet door de gebruiker goedgekeurd: gedeelde, getypeerde en versieerbare eventcontracten; events zijn communicatiefeiten en geen automatische opdrachten.
 - De verantwoordelijkheid van de Experience Engine is op 6 december 2026 expliciet door de gebruiker goedgekeurd: presentatievoorkeuren en ervaringsprofielen, zonder invloed op leerinhoud, leerregels of mastery.
+- De verantwoordelijkheid van het Content System is op 6 december 2026 expliciet door de gebruiker goedgekeurd: herbruikbare Content Definitions en Activity Definitions ordenen en hergebruik vanuit meerdere contexten ondersteunen, met behoud van bestaande canonieke owners.
 - De verantwoordelijkheid van de Learning Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`.
 - De verantwoordelijkheid van de Interaction Engine is op 5 december 2026 expliciet door de gebruiker goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`: een generieke interactielaag voor zowel de digitale wereld als interactieve leeractiviteiten, met vakspecifieke beoordeling bij de betreffende leeractiviteit.
 - De bestaande technische Blueprint v0.1 blijft behouden als gedetailleerde audit/baseline.
@@ -81,7 +82,9 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 - Op 5 december 2026 is de Story Engine goedgekeurd als eigenaar van narratieve structuur en verhaalvoortgang.
 - Op 5 december 2026 is de Quest Engine goedgekeurd als eigenaar van missies en doelvoortgang. Een Quest kan de Interaction Engine en Learning Engine inschakelen, maar neemt hun verantwoordelijkheden niet over.
 - Op 5 december 2026 is de Game Engine goedgekeurd als verbinding tussen bestaande PacoGO-spellen en de Deluxe-context. De bestaande `src/services/game-catalog.js` en individuele game-runtimes blijven canoniek; er komt geen tweede catalogus. De precieze samenwerking met de Learning Engine en de start-/resultaatcontracten blijven open.
-- De exacte technische contracten en de relatie tussen Content, Activity en Task zijn nog open. Controleer eerst de bestaande les-, practice- en curriculum-modellen; verzin of implementeer hiervoor nog geen nieuw contract.
+- De conceptuele verantwoordelijkheid van het Content System is op 6 december 2026 goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md`. Content Definition, Activity Definition, Task Model/Instance, Interaction en Presentation/Context zijn conceptueel onderscheiden. De precieze technische contracten en registratiestructuur blijven open; controleer eerst bestaande les-, practice-, learning-material-, game- en curriculum-modellen. Verzin of implementeer hiervoor nog geen nieuw contract.
+- Dezelfde Content Definition of Activity Definition mag vanuit Lesson-, Story- en Quest-contexten worden hergebruikt. Contextuele framing en presentatie mogen verschillen; maak geen onafhankelijke kopieën van onderliggende content, activiteit of curriculumtaak.
+- Het bestaande `docs/curriculum/PacoGO_Exercise_Build_Protocol_v0.1.md` blijft leidend voor de stabiele, domeinoverstijgende PacoGO-oefen-ID. De technische koppeling met Activity Definition is nog niet besloten.
 - De technische invulling van ervaringsvoortgang (opslag, synchronisatie, aanlevering en aggregatie) is nog open; introduceer geen nieuwe opslag of algemeen leerlingvoortgangssysteem zonder afzonderlijk ontwerp en akkoord.
 - Alleen documentatiebestanden zijn gewijzigd. Er is geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd. Er wordt geen groene teststatus geclaimd.
@@ -92,9 +95,9 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom na de Experience Engine.**
+**Ga verder met het volgende onderdeel van de goedgekeurde architectuurboom: WORLD SYSTEM.** Het Content System is op 6 december 2026 goedgekeurd en vastgelegd; de volgende hoofdgroep na Content System in `01_ARCHITECTURE.md` is World System.
 
-PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine en Experience Engine zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk de onderdelen uit de architectuurboom systematisch uit:
+PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine, Experience Engine en Content System zijn als verantwoordelijkheden goedgekeurd. Hun afbakeningen staan in `02_RESPONSIBILITIES.md`. Begin niet met programmeren en begin niet met Paco tekenen. Werk nu eerst WORLD SYSTEM uit volgens de bestaande architectuurboom, met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owners, inputs, outputs, afhankelijkheden, testbare contracten en open vragen:
 - doel;
 - wat het onderdeel wel doet;
 - wat het niet doet;
@@ -107,6 +110,8 @@ PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Ga
 Bespreek onduidelijkheden met de gebruiker. Leg besluiten pas vast na akkoord.
 
 De Experience Engine is goedgekeurd als eigenaar van presentatievoorkeuren en ervaringsconfiguratie. Een Experience Profile is geen leerlingidentiteit of vaardigheidsoordeel; profielwisseling mag geen leerinhoud, leerregels, evidence, mastery of bestaande voortgang wijzigen. De concrete profielen, selectie, toepassing en opslag blijven open.
+
+Het Content System is goedgekeurd als functionele verantwoordelijkheid voor het ordenen van herbruikbare content- en activiteitendefinities. Het is geen nieuw monolithisch systeem, universele registry of centrale database. Bestaande domeinowners blijven canoniek. Dezelfde content/activiteit kan in meerdere contexten worden gebruikt zonder kopieën. De technische relatie tussen Content Definition, Activity Definition, Task Model/Instance, de stabiele PacoGO-oefen-ID en de Learning Engine blijft open; zie `02_RESPONSIBILITIES.md` §15.
 
 De Event Engine is inmiddels goedgekeurd als eigenaar van gedeelde, getypeerde en versieerbare eventcontracten. Events zijn communicatiefeiten en geen automatische opdrachten; de producerende en consumerende domeinonderdelen blijven eigenaar van hun eigen logica en status. De definitieve schema's, dispatch, opslag en aflevergaranties blijven open; introduceer geen globale eventdatabase in het eerste prototype.
 

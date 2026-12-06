@@ -101,3 +101,14 @@
 - Definitieve event-schema's, dispatch, dispatcher, payloads, opslag, retries en aflevergaranties blijven open. Conform de Blueprint wordt in de eerste prototypefase geen globale eventdatabase geïntroduceerd.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+
+## 2026-12-06 — Experience Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Experience Engine goedgekeurd als eigenaar van presentatievoorkeuren en ervaringsconfiguratie voor PacoGO Deluxe.
+- Vastgelegd: ervaringsprofielen, visuele stijl en informatiedichtheid, Paco-prominentie, animatie- en verhaalintensiteit, spelachtige vormgeving, interfacecomplexiteit, feedbacktoon en presentatie van voortgang/beloningen.
+- Een Experience Profile is een presentatieconfiguratie, geen leerlingidentiteit, curriculumlevel of vaardigheidsoordeel. Leerlingvoorkeur is expliciet en wijzigbaar; leeftijd dwingt geen profiel af.
+- Profielwisseling mag geen lessen, leerprogress, evidence of wereldstatus verliezen en mag leerinhoud, activiteitbeschikbaarheid, antwoordcorrectheid, evidence-eisen of masteryregels niet wijzigen.
+- Bestaande UI-bouwstenen in `src/components/design-system.js` blijven behouden; concrete profielen, selectie, toepassing en opslag zijn nog open.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

@@ -1,6 +1,6 @@
 # PacoGO Deluxe — Verantwoordelijkheden v0.1
 
-**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine en Progress Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
+**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine en Event Engine door gebruiker akkoord; overige onderdelen nog uit te werken.  
 **Belangrijk:** dit document vult geen onbesliste grenzen zelf in.
 
 ## 1. Werkwijze
@@ -211,7 +211,7 @@ PACOGO CORE en de verantwoordelijkheden van de Learning Engine, Interaction Engi
 
 De Learning Engine is vastgelegd als centrale verbinding tussen alle leeractiviteiten en de bestaande PacoGO-leerfunctionaliteit. De precieze technische contracten en relatie tussen Content, Activity en Task blijven open totdat de bestaande modellen zijn gecontroleerd.
 
-De Story Engine (§9), Quest Engine (§10), Game Engine (§11) en Progress Engine (§12) zijn door de gebruiker akkoord bevonden. Ga vervolgens verder met Event Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
+De Story Engine (§9), Quest Engine (§10), Game Engine (§11), Progress Engine (§12) en Event Engine (§13) zijn door de gebruiker akkoord bevonden. Ga vervolgens verder met Experience Engine. Werk steeds één onderdeel uit met doel, wel/niet-verantwoordelijkheden, bestaande canonieke owner, inputs, outputs, afhankelijkheden en testbare contracten. Markeer voorstellen als voorstel. Maak niets bindend zonder akkoord van de gebruiker.
 
 
 ## 8. Interaction Engine — verantwoordelijkheid vastgesteld
@@ -575,5 +575,77 @@ Deze punten worden pas onderzocht wanneer de technische uitwerking aan de beurt 
 - Verhaalpositie, bezochte scènes, verzamelde objecten, speldeelname en ervaringsbeloningen worden niet als academische mastery geïnterpreteerd.
 - De bestaande leerlingidentiteit en curriculumvoorzieningen blijven de enige canonieke owners voor hun domeinen.
 - Er wordt geen tweede algemeen leerlingvoortgangssysteem geïntroduceerd.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.
+
+
+## 13. Event Engine — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 6 december 2026.** De precieze technische contracten, dispatch, aflevering en eventuele persistence zijn nog niet vastgesteld.
+
+### 13.1 Doel
+
+De Event Engine definieert de gedeelde, versieerbare gebeurteniscontracten waarmee afgebakende onderdelen van PacoGO Deluxe informatie met elkaar kunnen uitwisselen. Een event beschrijft een gebeurtenis die heeft plaatsgevonden; het is op zichzelf geen opdracht aan een ander onderdeel.
+
+### 13.2 Wat de Event Engine doet
+
+- Gedeelde, getypeerde gebeurteniscontracten tussen Deluxe-domeinen definiëren.
+- Eventtypen en schemaversies herkenbaar vastleggen.
+- Waar van toepassing contextuele gegevens in het contract ondersteunen, zoals een event-ID, actor/leerlingverwijzing, brononderdeel, tijdstip en verwijzing naar wereld-, scène-, verhaal-, Quest- of activiteitcontext.
+- De contracten zo afbakenen dat producerende en consumerende onderdelen dezelfde betekenis en structuur kunnen hanteren.
+- Gebeurtenissen beschikbaar maken voor onderdelen die zelf bepalen of en hoe die gebeurtenissen relevant zijn voor hun eigen domeinstatus.
+
+De bestaande Technical Blueprint v0.1 noemt onder meer `scene.entered`, `object.inspected`, `interaction.completed`, `quest.activated`, `quest.objective.completed`, `activity.started`, `activity.completed`, `game.completed` en `story.choice.selected` als voorbeelden. Dit is geen definitieve of verplichte eventlijst.
+
+### 13.3 Wat de Event Engine nadrukkelijk niet doet
+
+- Zelf de domeinbetekenis of gevolgen van een gebeurtenis bepalen.
+- Een event automatisch behandelen als opdracht of commando.
+- Quest-, Story-, Game-, World-, Interaction-, Progress- of leerstatus van andere onderdelen beheren of wijzigen.
+- De inhoudelijke juistheid van een leerantwoord bepalen of curriculumregels, evidence, inference, mastery of academische leerprogress overnemen.
+- Een tweede leerlingregistratie, domeinregistry of algemene database introduceren.
+- De eigen verantwoordelijkheden van producerende of consumerende onderdelen overnemen.
+
+Een event is een communicatiefeit. Het ontvangende onderdeel beslist zelf of het event relevant is en welke domeinregels daarop van toepassing zijn.
+
+### 13.4 Verdeling van verantwoordelijkheden
+
+| Onderdeel | Verantwoordelijkheid |
+|---|---|
+| Event Engine | Gedeelde, getypeerde en versieerbare eventcontracten |
+| Producerend domeinonderdeel | Vaststellen dat een gebeurtenis binnen het eigen domein heeft plaatsgevonden en de bijbehorende gebeurtenis beschikbaar maken |
+| Consumerend domeinonderdeel | Bepalen of een ontvangen gebeurtenis relevant is en deze volgens de eigen domeinregels verwerken |
+| Quest Engine | Eigen Quest- en objective-status beheren |
+| Story Engine | Eigen narratieve structuur en verhaalvoortgang beheren |
+| Interaction Engine | Generieke interactie en interactieverloop afhandelen |
+| Learning Engine en bestaande PacoGO-leerowners | Leeractiviteiten en leerresultaten via de bestaande leerfunctionaliteit afhandelen |
+| Progress Engine | Brede ervaringsvoortgang beheren zonder andere domeinstatus over te nemen |
+| Bestaande Curriculum Engine | Curriculumrelevante observaties, evidence, inference en mastery volgens bestaande regels verwerken |
+
+### 13.5 Bestaande owners en technische afbakening
+
+De huidige repository-audit heeft geen bestaande afzonderlijke Event Engine-owner vastgesteld. De Event Engine is daarom een goedgekeurde architectuurverantwoordelijkheid, maar dit akkoord legt geen fysieke map, service, dispatcher, API, event-payload of opslagmodel vast.
+
+De bestaande domeinowners blijven verantwoordelijk voor hun eigen feiten en status. De Event Engine definieert de gedeelde communicatiecontracten; zij wordt geen centrale eigenaar van alle domeinstatus.
+
+### 13.6 Open technische punten — nog geen besluit
+
+- De definitieve eventtypen, namen en payloadvelden.
+- De precieze manier waarop events worden gepubliceerd en door andere onderdelen worden ontvangen.
+- Of een centrale dispatcher nodig is en hoe die zich verhoudt tot bestaande applicatievoorzieningen.
+- Hoe schemawijzigingen en compatibiliteit tussen eventversies worden beheerd.
+- Of events tijdelijk of duurzaam worden opgeslagen.
+- Eventuele retry-, foutafhandelings- en aflevergaranties.
+
+Conform de Technical Blueprint v0.1 wordt in de eerste prototypefase geen globale eventdatabase geïntroduceerd. Persistence, retries en delivery guarantees blijven latere ontwerpbesluiten, afhankelijk van aangetoonde behoeften.
+
+### 13.7 Testbare contractrichtingen
+
+- Producerende en consumerende onderdelen hanteren dezelfde expliciete eventtypen en schemaversies.
+- Een event beschrijft een gebeurtenis en wordt niet zonder domeinbesluit als automatische opdracht uitgevoerd.
+- Een consumer verwerkt een event uitsluitend volgens de eigen domeinverantwoordelijkheid.
+- Eventverwerking neemt geen Quest-, Story-, Game-, Progress-, Interaction- of curriculumstatus over.
+- De bestaande leerlingidentiteit en bestaande curriculumvoorzieningen blijven canoniek.
+- De eerste prototype-uitwerking introduceert geen globale eventdatabase of niet-onderbouwde opslaginfrastructuur.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.

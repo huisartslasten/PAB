@@ -125,3 +125,14 @@
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
 
+## 2026-12-06 — World System-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de voorgestelde verantwoordelijkheid en afbakening van het World System goedgekeurd.
+- Vastgelegd dat het World System de structuur, ruimtelijke organisatie en presentatie van Worlds, Locations, Scenes, Scene Objects en Environment beheert.
+- Vastgelegd dat het World System scènes op basis van definities en beschikbare ervaringsstatus kan laten laden en weergeven.
+- Scene Objects kunnen in scènes aanwezig zijn; generieke interacties blijven bij de Interaction Engine. Karakterprofielen en karaktergedrag blijven bij het Character System; verhaal- en Quest-logica blijven bij Story Engine en Quest Engine.
+- Progress Engine kan ervaringsfeiten over bezochte scènes/locaties gebruiken, maar neemt scene- of Quest-beheer niet over. Curriculum, evidence, inference en mastery blijven bij de bestaande Curriculum Engine.
+- De repository-audit vond geen afzonderlijke bestaande World-, Location- of Scene-owner en geen generiek World-object- of Environment-model. Bestaande DOM/SVG-leerinterface-renderers zijn geen algemene world renderer.
+- De technische modellen, scene lifecycle, scene state, renderingtechnologie, opslag en authoringrelatie blijven open. Er is geen nieuwe fysieke module, renderer, framework, API, event-schema, database of migratie besloten.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

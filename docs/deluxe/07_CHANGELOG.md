@@ -90,3 +90,14 @@
 - Technische opslag, synchronisatie, aanlevering en aggregatie blijven open; er is geen nieuwe module, API, event-schema of database besloten.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+
+## 2026-12-06 — Event Engine-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de Event Engine goedgekeurd als eigenaar van gedeelde, getypeerde en versieerbare gebeurteniscontracten tussen afgebakende PacoGO Deluxe-onderdelen.
+- Vastgelegd dat events communicatiefeiten zijn, geen automatische opdrachten; producerende en consumerende domeinonderdelen blijven verantwoordelijk voor hun eigen feiten, interpretatie en status.
+- De Event Engine neemt geen Quest-, Story-, Game-, World-, Interaction-, Progress- of curriculumverantwoordelijkheden over en introduceert geen tweede leerlingregistratie of algemene database.
+- De bestaande Technical Blueprint v0.1-voorbeelden van eventtypen zijn als voorbeelden behouden, niet als definitieve eventlijst.
+- Definitieve event-schema's, dispatch, dispatcher, payloads, opslag, retries en aflevergaranties blijven open. Conform de Blueprint wordt in de eerste prototypefase geen globale eventdatabase geïntroduceerd.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

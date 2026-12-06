@@ -1,6 +1,6 @@
 # PacoGO Deluxe — Verantwoordelijkheden v0.1
 
-**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine, Experience Engine en Content System door gebruiker akkoord; overige onderdelen nog uit te werken.  
+**Status:** PACOGO CORE, Learning Engine, Interaction Engine, Story Engine, Quest Engine, Game Engine, Progress Engine, Event Engine, Experience Engine, Content System en World System door gebruiker akkoord; overige onderdelen nog uit te werken.  
 **Belangrijk:** dit document vult geen onbesliste grenzen zelf in.
 
 ## 1. Werkwijze
@@ -841,4 +841,116 @@ Deze punten vereisen eerst een gerichte controle van de bestaande code en contra
 - Er wordt geen universele registry, tweede bron van waarheid of nieuwe opslaglaag geïntroduceerd zonder afzonderlijk onderzoek en akkoord.
 
 Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.
+
+## 16. World System — verantwoordelijkheid vastgesteld
+
+**Status: door gebruiker akkoord op 6 december 2026.** De functionele verantwoordelijkheid en domeingrenzen zijn vastgesteld. De technische modellen, runtime, rendering, opslag en scene-state-contracten blijven open.
+
+### 16.1 Doel
+
+Het World System beheert de structuur, ruimtelijke organisatie en presentatie van de digitale werelden van PacoGO Deluxe. Het omvat Worlds, Locations, Scenes, Scene Objects en Environment. Het kan scènes op basis van definities en beschikbare ervaringsstatus laten laden en weergeven.
+
+Het World System is een functionele verantwoordelijkheid binnen de goedgekeurde architectuurboom. Dit akkoord besluit niet tot een nieuwe fysieke module, renderer, framework, database of opslagstructuur.
+
+### 16.2 Wat het World System doet
+
+- De structuur van Worlds en de daarin opgenomen Locations organiseren.
+- Scenes binnen locaties beschrijven en beheren als afzonderlijke omgevingen.
+- Vastleggen welke scene-elementen en objecten in een scène aanwezig zijn.
+- De omgevingscontext van een scène verzorgen.
+- Scènes op basis van definities laten laden, betreden, verlaten en weergeven.
+- De beschikbare ervaringsstatus gebruiken om de juiste scènepresentatie te tonen.
+- Verwijzingen naar personages, content en interacties in een scène ondersteunen, zonder de domeinlogica van die onderdelen over te nemen.
+
+### 16.3 Wat het World System nadrukkelijk niet doet
+
+- Verhaalstructuur, dialogen of verhaalvoortgang beheren; dit blijft bij de Story Engine.
+- Missies, Quest-objectives of Quest-status beheren; dit blijft bij de Quest Engine.
+- Generieke interactiemechanieken uitvoeren; dit blijft bij de Interaction Engine.
+- Karakterprofielen, karaktergedrag, rigging, animaties of karakteraudio beheren; dit blijft bij het Character System.
+- Leeractiviteiten uitvoeren of inhoudelijk beoordelen; dit blijft bij de bestaande leerowners en de Learning Engine-verantwoordelijkheid.
+- Curriculumdoelen, evidence, inference, mastery of academische leerprogress berekenen; dit blijft bij `pacogo-engine/` en bestaande services.
+- Brede ervaringsvoortgang of Quest-status als eigen bron van waarheid beheren; dit blijft bij de Progress Engine respectievelijk Quest Engine.
+- Een specifieke renderingbibliotheek, fysiek repositorium, database of persistent opslagmodel voorschrijven.
+
+### 16.4 Conceptuele onderdelen
+
+| Begrip | Betekenis | Verantwoordelijkheid |
+|---|---|---|
+| World | Een grotere digitale wereld die locaties groepeert | World System |
+| Location | Een plaats of gebied binnen een World | World System |
+| Scene | Een afzonderlijke omgeving/context binnen een Location | World System |
+| Scene Object / Element | Een object of element dat in een Scene aanwezig is | World System beheert aanwezigheid en plaatsing; eigen gedrag/interactie blijft bij de betreffende owner |
+| Environment | De omgevingscontext en visuele/ruimtelijke kenmerken van een Scene | World System |
+| Interaction | Een generieke handeling met een object of element | Interaction Engine |
+| Character | Een personage dat in een Scene kan voorkomen | Character System |
+| Story Context | Narratieve betekenis en verhaalpositie van een Scene | Story Engine |
+| Quest Context | Missie- en objectivebetekenis van een Scene | Quest Engine |
+
+Deze tabel legt conceptuele eigenaarschap vast en is geen technisch datamodel of schema.
+
+### 16.5 Bestaande canonieke owners en huidige repositorybevindingen
+
+| Onderdeel | Bestaande owner / bevinding |
+|---|---|
+| Generieke applicatieruntime en routing | `src/core/` |
+| Generieke UI-primitieven | `src/components/design-system.js` |
+| Generieke pagina-shell | `src/components/page-template.js`; dit is geen World- of Scene-runtime |
+| Generieke interacties | Interaction Engine-verantwoordelijkheid; bestaande interactiecontracten in `pacogo-engine/` zijn leerinterfacegericht en bewijzen geen algemene scene-runtime |
+| Leerinterface-renderers | Bestaande onderdelen in `pacogo-engine/`, waaronder getallenlijn-, hoeveelheid- en breukrepresentaties; deze zijn geen algemene wereldrenderer |
+| Worlds, Locations en Scenes | Tijdens de repository-audit is geen afzonderlijke bestaande World-, Location- of Scene-owner vastgesteld |
+| Scene-objecten en omgeving | Tijdens de repository-audit is geen generiek World-object- of Environment-model vastgesteld |
+| Renderingtechnologie | Er is geen definitieve renderingbibliotheek gekozen; de bestaande SVG/DOM-renderers zijn geen bewijs van een algemene 2D/2.5D-world runtime |
+
+De huidige codebevindingen zijn een repository-audit op de DEV-branch en geen besluit om bestaande UI- of leerinterfacecode te vervangen.
+
+### 16.6 Inputs en outputs — functionele afbakening
+
+| Inputs | Outputs |
+|---|---|
+| World-, Location- en Scene-definities | Beschikbare wereld-, locatie- en scènebeschrijvingen |
+| Verzoek om een scène te openen of te verlaten | Geladen, betreden of verlaten scène |
+| Referenties naar scene-objecten, personages en content | Scène met de bijbehorende elementen |
+| Beschikbare ervarings- en contextstatus | Scènepresentatie die bij die status past |
+| Scene lifecycle-verzoeken | Resultaten/feiten over de scene lifecycle |
+
+Dit zijn functionele beschrijvingen, geen vastgesteld technisch API- of eventcontract.
+
+### 16.7 Afhankelijkheden en domeingrenzen
+
+- PACOGO CORE levert de bestaande applicatie- en leerlingcontext.
+- Interaction Engine verwerkt generieke interacties met scene-elementen.
+- Character System levert personages die in scènes kunnen voorkomen.
+- Story Engine kan scènes gebruiken als narratieve context en blijft eigenaar van verhaalstructuur en verhaalvoortgang.
+- Quest Engine kan scènes gebruiken als missiecontext en blijft eigenaar van Quest-definities, objectives en Quest-status.
+- Progress Engine kan ervaringsfeiten over bezochte scènes of locaties gebruiken, maar neemt scene- of Quest-beheer niet over.
+- Content System ondersteunt verwijzingen naar herbruikbare content en activiteiten; de scène wordt geen kopie-eigenaar van die inhoud.
+- Experience Engine kan presentatievoorkeuren leveren; die voorkeuren veranderen geen wereldinhoud, leerregels of mastery.
+
+### 16.8 Testbare contractrichtingen
+
+- Een World kan meerdere Locations bevatten en een Location kan meerdere Scenes bevatten.
+- Een Scene kan op basis van een definitie worden geladen, zonder als een eenmalige pagina hard gecodeerd te zijn.
+- Scene Objects kunnen aanwezig zijn in een Scene zonder dat het World System hun generieke interactielogica overneemt.
+- Interacties met Scene Objects verlopen via de Interaction Engine.
+- Story- en Quest-contexten kunnen naar Scenes verwijzen zonder Scene-eigenaarschap over te nemen.
+- Personages worden vanuit het Character System betrokken; het World System dupliceert geen karakterprofielen of animatielogica.
+- Een scène kan op basis van beschikbare ervaringsstatus anders worden weergegeven zonder zelf de eigenaar van Story-, Quest- of Progress-status te worden.
+- Het World System introduceert geen curriculum-, evidence- of masterylogica.
+- De functionele verantwoordelijkheid blijft onafhankelijk van een nog te kiezen renderingbibliotheek.
+
+Dit zijn acceptatierichtingen voor latere technische uitwerking; deze documentatiestap voegt geen applicatiecode of tests toe.
+
+### 16.9 Open technische punten — nog geen besluit
+
+1. De precieze structuur en relatie tussen World Definition, Location Definition en Scene Definition.
+2. De manier waarop Scene Objects ruimtelijk worden beschreven en gepositioneerd.
+3. De definitie en samenstelling van Environment.
+4. Hoe de scènepresentatie wordt opgebouwd uit World-, Story-, Quest-, Character- en Experience-context.
+5. De lifecycle en overgang tussen scènes.
+6. Welke scene-/wereldstatus tijdelijk is en welke eventueel persistent moet worden opgeslagen.
+7. De renderingtechnologie en de benodigde 2D/2.5D-capaciteiten.
+8. De relatie tussen scènebeschrijvingen, eventuele authoringtools en de bestaande PacoGO-runtime.
+
+Deze punten vereisen afzonderlijk onderzoek en overleg. Er is geen datamodel, API, event-schema, renderer, framework, fysieke module, opslagmodel, database of migratie besloten.
 

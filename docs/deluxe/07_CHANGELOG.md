@@ -112,3 +112,16 @@
 - Bestaande UI-bouwstenen in `src/components/design-system.js` blijven behouden; concrete profielen, selectie, toepassing en opslag zijn nog open.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+## 2026-12-06 — Content System-verantwoordelijkheid akkoord
+
+- De gebruiker heeft de voorgestelde verantwoordelijkheid en afbakening van het Content System goedgekeurd.
+- Vastgelegd dat het Content System herbruikbare Content Definitions en Activity Definitions ordent en hergebruik vanuit meerdere contexten ondersteunt, zonder een nieuw monolithisch systeem, universele registry of centrale database te besluiten.
+- De begrippen Content Definition, Activity Definition, Task Model, Task Instance, Interaction en Presentation/Context zijn conceptueel van elkaar onderscheiden.
+- Bestaande canonieke owners blijven behouden: lessons, practice, learning material, games, challenges, curriculum, story, quest, interaction en experience.
+- Dezelfde onderliggende content of activiteit mag vanuit Lesson-, Story- en Quest-contexten worden gebruikt; contextuele framing en presentatie mogen verschillen, maar de onderliggende content, activiteit en eventuele curriculumtaak worden niet als onafhankelijke kopieën geforkt.
+- Het bestaande PacoGO Exercise Build Protocol blijft leidend voor de stabiele, domeinoverstijgende oefen-ID. De technische relatie met Activity Definition en de bestaande registratiestructuur blijft open.
+- De precieze technische relatie tussen Content, Activity en Task, de bestaande centrale registratiestructuren en het start-/resultaatcontract via de Learning Engine blijven onderwerp van nader onderzoek. Er is geen nieuw datamodel, API-contract, event-schema, fysieke module, database of migratie besloten.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+

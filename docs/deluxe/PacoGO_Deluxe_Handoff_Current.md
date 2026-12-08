@@ -97,23 +97,29 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**WORLD SYSTEM is op 6 december 2026 goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md` §16.** De Character System-onderzoeksfase is inmiddels gestart. De volgende chat moet niet opnieuw beginnen met de eerdere engine-analyses of reeds behandelde algemene character-onderwerpen.
+De Character System-onderzoeksfase is gestart. De volgende chat moet niet opnieuw beginnen met de eerdere engine-analyses of reeds behandelde algemene character-onderwerpen.
 
-Ga verder met de concrete AI-first productieonderzoekslijn voor Paco als viervoetige hond met menselijke eigenschappen. Onderzoek hoe we met AI en zelf te gebruiken software van één vast ontwerp naar een consistent, animeerbaar hondachtig karakter komen. De proef moet viervoetig lopen/rennen, zitten, rechtop zitten/staan, voorwerpen oppakken/vasthouden en expressieve kop-/oor-/oog-/mond-/staartbewegingen omvatten. Karakterconsistentie is een harde eis: Paco en Milo mogen niet per scène of afbeelding van uiterlijk veranderen.
+**Ga verder met de concrete AI-first productieonderzoekslijn voor Paco als viervoetige hond met menselijke eigenschappen.** Onderzoek hoe we met AI en zelf te gebruiken software van één vast ontwerp naar een consistent, animeerbaar hondachtig karakter komen.
 
-Er is momenteel geen illustrator beschikbaar en een illustrator is geen voorwaarde om te starten. Begin AI-first; externe hulp is alleen een mogelijke terugvaloptie na concrete, gedocumenteerde pogingen met alternatieve workflows. Vergelijk Rive, Spine en AI-ondersteunde lagen-/rigginghulpmiddelen op deze hond-specifieke proef. Geen tool, rig, visuele stijl of technische architectuur is definitief gekozen. Geen code, assets, dependencies of implementatie zonder afzonderlijk voorstel en akkoord.
+De volgende proof-of-concept moet aantonen:
+1. één goedgekeurd karakterontwerp met consistente aanzichten;
+2. omzetting naar afzonderlijke, bruikbare onderdelen of een gelijkwaardig animatiemodel;
+3. viervoetig lopen en rennen;
+4. zitten en gecontroleerd rechtop zitten/staan;
+5. voorwerpen oppakken en vasthouden met voorpoten of bek;
+6. kop, ogen, oren, mond en staart afzonderlijk laten reageren;
+7. behoud van uiterlijk en proporties tussen poses, animaties en scènes;
+8. een herbruikbare basis waarmee later Milo kan worden toegevoegd zonder het volledige systeem opnieuw te bouwen.
 
-Milo blijft inhoudelijk en visueel nog niet ontworpen. Onderzoek wel hoe een tweede personage later aan dezelfde herbruikbare basis kan worden toegevoegd zonder dat Paco en Milo hun individuele identiteit verliezen.
+AI-first is verplicht als startaanpak: er is momenteel geen illustrator beschikbaar en een illustrator is geen voorwaarde om te beginnen. Externe hulp is uitsluitend een mogelijke terugvaloptie na concrete, gedocumenteerde pogingen met alternatieve AI-/softwareworkflows.
 
-De Experience Engine is goedgekeurd als eigenaar van presentatievoorkeuren en ervaringsconfiguratie. Een Experience Profile is geen leerlingidentiteit of vaardigheidsoordeel; profielwisseling mag geen leerinhoud, leerregels, evidence, mastery of bestaande voortgang wijzigen. De concrete profielen, selectie, toepassing en opslag blijven open.
+Vergelijk Rive, Spine en AI-ondersteunde afbeelding-naar-lagen/rigginghulpmiddelen op deze hond-specifieke proef. Controleer actuele mogelijkheden, licenties, kosten, exportformaten en webintegratie. Geen tool, rig, visuele stijl, 2D-/3D-aanpak of technische architectuur is definitief gekozen. Geen code, assets, dependencies of implementatie zonder afzonderlijk voorstel en akkoord.
 
-Het Content System is goedgekeurd als functionele verantwoordelijkheid voor het ordenen van herbruikbare content- en activiteitendefinities. Het is geen nieuw monolithisch systeem, universele registry of centrale database. Bestaande domeinowners blijven canoniek. Dezelfde content/activiteit kan in meerdere contexten worden gebruikt zonder kopieën. De technische relatie tussen Content Definition, Activity Definition, Task Model/Instance, de stabiele PacoGO-oefen-ID en de Learning Engine blijft open; zie `02_RESPONSIBILITIES.md` §15.
+Milo blijft inhoudelijk en visueel nog niet ontworpen. Onderzoek wel hoe een tweede personage later aan dezelfde herbruikbare basis kan worden toegevoegd, met behoud van een eigen identiteit.
 
-De Event Engine is inmiddels goedgekeurd als eigenaar van gedeelde, getypeerde en versieerbare eventcontracten. Events zijn communicatiefeiten en geen automatische opdrachten; de producerende en consumerende domeinonderdelen blijven eigenaar van hun eigen logica en status. De definitieve schema's, dispatch, opslag en aflevergaranties blijven open; introduceer geen globale eventdatabase in het eerste prototype.
+De eerder goedgekeurde drie presentatieniveaus blijven leidend: uitgebreide verhaal scènes, lichte karakterinteracties tijdens leeractiviteiten en gewoon oefenen waarbij personages minimaal of niet aanwezig hoeven te zijn. De Character System-basis moet deze verschillende toepassingen ondersteunen zonder dat Paco telkens een ander uiterlijk krijgt.
 
-De grens tussen Quest Engine en Progress Engine is inmiddels vastgesteld: Quest Engine beheert de actuele Quest/objective-status; Progress Engine mag deze status gebruiken in een breder ervaringsvoortgangsoverzicht, maar beheert of wijzigt haar niet. De relatie met `src/features/challenges/challenge-registry.js` blijft open en moet eerst worden onderzocht.
-
-Daarna volgen de overige onderdelen van de architectuurboom en later het generieke Character System en het ontwerp van Paco als eerste character. Milo blijft voor later.
+Alleen documentatie is in deze fase gewijzigd. Er zijn geen tests/regressies uitgevoerd; claim geen groene status.
 
 ## 8. Communicatiestijl
 

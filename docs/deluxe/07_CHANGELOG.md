@@ -136,3 +136,13 @@
 - De technische modellen, scene lifecycle, scene state, renderingtechnologie, opslag en authoringrelatie blijven open. Er is geen nieuwe fysieke module, renderer, framework, API, event-schema, database of migratie besloten.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+## 2026-12-07 — Presentatieniveaus voor Paco en Milo vastgesteld
+
+- De gebruiker heeft het ontwerpprincipe goedgekeurd dat de visuele en interactieve uitgebreidheid van Paco en Milo afhangt van de functie van de ervaring.
+- Vastgelegd dat belangrijke verhaalontwikkelingen rijk en cinematografisch mogen worden uitgewerkt, terwijl leeractiviteiten helder, snel en functioneel blijven.
+- Drie functionele presentatieniveaus beschreven: uitgebreide verhaal scènes, lichte karakterinteracties bij leeractiviteiten en gewoon oefenen waarbij personages minimaal of niet aanwezig hoeven te zijn.
+- Vastgelegd dat dit functionele ontwerpindelingen zijn en nog geen technische modes, kwaliteitsnormen of verplichte UI-layouts.
+- De grens tussen Character System en Experience System expliciet opengehouden; de precieze technische verantwoordelijkheidsverdeling moet nog worden getoetst.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, assets, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

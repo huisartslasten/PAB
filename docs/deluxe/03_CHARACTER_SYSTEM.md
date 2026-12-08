@@ -157,3 +157,27 @@ Vergelijk opties pas nadat de gewenste karakterstijl, bewegingen, benodigde aanz
 - Een specifieke rigging- of animatietool selecteren.
 - Een Character Editor bouwen.
 - Character-assets of animaties produceren voordat de ontwerpafspraken duidelijk zijn.
+
+## 10. Aanvullende karakter- en productie-eisen — 8 december 2026
+
+### Paco is een hond met menselijke eigenschappen
+
+De gebruiker heeft verduidelijkt dat Paco een hond is, geen menselijk personage met hondenkenmerken. Zijn natuurlijke voortbeweging is viervoetig: hij loopt en rent op vier poten. Tegelijkertijd heeft hij menselijke eigenschappen en moet hij onder meer kunnen zitten, waar passend rechtop komen, voorwerpen oppakken en vasthouden, communiceren en emoties uitbeelden.
+
+Dit moet in het karakterontwerp en de latere bewegingsspecificatie worden meegenomen. Onderzoek dus een hondgericht bewegingssysteem dat viervoetige bewegingen als basis heeft en ook houdingen/handelingen zoals zitten, rechtop zitten of staan en voorwerpen hanteren ondersteunt. De precieze anatomie, rig, overgangen en bewegingsoplossing zijn nog niet gekozen.
+
+### AI-first als productie-uitgangspunt
+
+De gebruiker heeft expliciet aangegeven dat we met AI beginnen. Er is momenteel geen illustrator beschikbaar en een illustrator is geen voorwaarde om te starten. Ontwerpontwikkeling, karakterreferenties en het onderzoeken van de omzetting naar animatie moeten daarom eerst met AI en zelf te gebruiken software worden onderzocht.
+
+Een illustrator of andere externe specialist is uitsluitend een mogelijke terugvaloptie als uit concrete proeven blijkt dat een noodzakelijk onderdeel met de beschikbare AI- en softwareworkflow niet voldoende kan worden gerealiseerd. Trek die conclusie niet op basis van één mislukte poging; onderzoek eerst alternatieve workflows.
+
+### Karakterconsistentie is een harde kwaliteitseis
+
+Paco en Milo moeten in alle scènes, houdingen, afbeeldingen en animaties herkenbaar hetzelfde personage blijven. Hun uiterlijk mag niet telkens enigszins veranderen. Na goedkeuring moet voor ieder personage een vaste visuele bron/referentie worden bijgehouden (onder andere model sheet, verhoudingen, kleuren en herkenbare kenmerken). Nieuwe scènes en poses moeten aan die referentie worden getoetst; niet telkens een nieuw, vrij gegenereerd ontwerp van het personage maken.
+
+AI mag worden ingezet voor ontwerpvarianten en productiehulp, maar consistentie moet aantoonbaar worden gecontroleerd. De exacte workflow en hulpmiddelen zijn nog open.
+
+### Professionele dierenanimatie als referentie
+
+De gebruiker heeft gevraagd te kijken naar hoe professionele animatiestudio's antropomorfe dieren animeren, met PAW Patrol en Disney als voorbeelden. De relevante ontwerpuitgangspunten zijn: behoud van herkenbare dierlijke anatomie en viervoetige beweging, gecombineerd met menselijke expressie en handelingen. Dit is een onderzoeksreferentie, geen opdracht om een bestaande stijl of personage te kopiëren.

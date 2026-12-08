@@ -97,9 +97,13 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 ## 7. Directe volgende stap
 
-**WORLD SYSTEM is op 6 december 2026 goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md` §16.** De volgende hoofdgroep in de goedgekeurde architectuurboom is CHARACTER SYSTEM.
+**WORLD SYSTEM is op 6 december 2026 goedgekeurd en vastgelegd in `02_RESPONSIBILITIES.md` §16.** De Character System-onderzoeksfase is inmiddels gestart. De volgende chat moet niet opnieuw beginnen met de eerdere engine-analyses of reeds behandelde algemene character-onderwerpen.
 
-Ga verder met het Character System volgens dezelfde werkwijze: eerst bestaande documentatie en code onderzoeken; daarna doel, wel/niet-verantwoordelijkheden, bestaande canonieke owners, inputs, outputs, afhankelijkheden, testbare contracten en open vragen uitwerken. Begin niet met Paco tekenen of implementeren. Het Character System moet generiek blijven voor meerdere personages; Paco is het eerste personage en Milo blijft voor later. Maak geen technische of visuele keuzes zonder eerst de bestaande besluiten en bronnen te controleren en de gebruiker om akkoord te vragen.
+Ga verder met de concrete AI-first productieonderzoekslijn voor Paco als viervoetige hond met menselijke eigenschappen. Onderzoek hoe we met AI en zelf te gebruiken software van één vast ontwerp naar een consistent, animeerbaar hondachtig karakter komen. De proef moet viervoetig lopen/rennen, zitten, rechtop zitten/staan, voorwerpen oppakken/vasthouden en expressieve kop-/oor-/oog-/mond-/staartbewegingen omvatten. Karakterconsistentie is een harde eis: Paco en Milo mogen niet per scène of afbeelding van uiterlijk veranderen.
+
+Er is momenteel geen illustrator beschikbaar en een illustrator is geen voorwaarde om te starten. Begin AI-first; externe hulp is alleen een mogelijke terugvaloptie na concrete, gedocumenteerde pogingen met alternatieve workflows. Vergelijk Rive, Spine en AI-ondersteunde lagen-/rigginghulpmiddelen op deze hond-specifieke proef. Geen tool, rig, visuele stijl of technische architectuur is definitief gekozen. Geen code, assets, dependencies of implementatie zonder afzonderlijk voorstel en akkoord.
+
+Milo blijft inhoudelijk en visueel nog niet ontworpen. Onderzoek wel hoe een tweede personage later aan dezelfde herbruikbare basis kan worden toegevoegd zonder dat Paco en Milo hun individuele identiteit verliezen.
 
 De Experience Engine is goedgekeurd als eigenaar van presentatievoorkeuren en ervaringsconfiguratie. Een Experience Profile is geen leerlingidentiteit of vaardigheidsoordeel; profielwisseling mag geen leerinhoud, leerregels, evidence, mastery of bestaande voortgang wijzigen. De concrete profielen, selectie, toepassing en opslag blijven open.
 
@@ -116,3 +120,13 @@ Daarna volgen de overige onderdelen van de architectuurboom en later het generie
 De gebruiker wil concrete, kleine stappen en geen eindeloze analyse. Leg kort uit wat je gaat doen, voer alleen de afgesproken stap uit, rapporteer precies wat is gebeurd en houd deze handoff actueel.
 
 **Hoofdregel: eerst begrijpen, dan bouwen. Nooit verder op een rode basis.**
+
+### Aanvullende vastgestelde eisen (8 december 2026)
+
+- **Paco is een hond met menselijke eigenschappen**, niet een menselijk figuur met hondenkenmerken. Viervoetig lopen en rennen vormen de natuurlijke basis; daarnaast moet hij onder meer kunnen zitten, waar passend rechtop zitten/staan, voorwerpen oppakken/vasthouden, communiceren en emoties uitbeelden.
+- **AI-first:** de gebruiker heeft momenteel geen illustrator. Begin met AI en zelf te gebruiken software; een illustrator is geen voorwaarde en alleen een mogelijke terugvaloptie als concrete proeven aantonen dat iets noodzakelijks niet haalbaar is.
+- **Karakterconsistentie is een harde eis:** Paco en Milo moeten over scènes, poses, aanzichten en animaties herkenbaar hetzelfde blijven. Per personage is een vaste goedgekeurde visuele referentie nodig. Niet voor iedere scène een nieuw vrij gegenereerd karakterontwerp maken.
+- Professionele antropomorfe dierenanimatie, waaronder PAW Patrol en Disney, is als referentie besproken voor de combinatie van dierlijke beweging en menselijke expressie/handelingen; geen stijl of bestaand personage kopiëren.
+- Rive, Spine en AI-tools voor afbeelding-naar-lagen/rigging zijn kandidaten. Geen keuze is gemaakt en er is nog geen praktische proof-of-concept uitgevoerd.
+- Volgende proef moet een viervoetige hond testen, niet alleen een menselijke rig: lopen, rennen, zitten, rechtop handelen, voorwerpen hanteren, expressies en behoud van karakteridentiteit.
+- Deze chat heeft onderzoek en documentatie voorbereid; er zijn geen applicatiecode, character-assets, dependencies, database, Supabase-schema of LIVE-resources gewijzigd. Er zijn geen tests/regressies uitgevoerd en er wordt geen groene status geclaimd.

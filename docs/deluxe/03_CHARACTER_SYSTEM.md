@@ -103,13 +103,44 @@ De gedeelde technische basis mag de individuele karakteridentiteit niet uitwisse
 
 De precieze mate waarin rigs, animaties, expressies en audio gedeeld kunnen worden, moet tijdens ontwerp en technisch onderzoek worden vastgesteld.
 
-## 6. Technische opties — nog geen keuze
+## 6. Verschillende presentatieniveaus
+
+**Goedgekeurd ontwerpprincipe:** de visuele en interactieve uitgebreidheid van Paco en Milo is afhankelijk van de functie van de ervaring. Verhaalontwikkelingen mogen rijk en cinematografisch worden uitgewerkt; leeractiviteiten moeten vooral helder, snel en functioneel blijven.
+
+Dit betekent dat PacoGO niet overal dezelfde animatiekwaliteit, hoeveelheid detail of aanwezigheid van personages nodig heeft. PacoGO blijft in de eerste plaats een leeromgeving. Verhalen en personages ondersteunen de leerervaring; ze mogen het oefenen niet onnodig vertragen of ingewikkelder maken.
+
+Als praktisch uitgangspunt zijn drie presentatieniveaus te onderscheiden:
+
+1. **Uitgebreide verhaal scènes**
+   - Voor belangrijke verhaalontwikkelingen en scènes.
+   - Paco en Milo kunnen volledig in beeld komen, bewegen, met elkaar interageren en dialogen voeren.
+   - Uitgebreidere animaties, expressies, audio/voice en omgevingen zijn hier passend.
+
+2. **Lichte karakterinteracties bij leeractiviteiten**
+   - Een personage kan bijvoorbeeld een korte aanwijzing geven of op een antwoord reageren.
+   - Een beperkte animatie, kleine expressie of korte audio-reactie kan voldoende zijn.
+   - Geen uitgebreide scène is nodig wanneer die niets toevoegt aan het leren.
+
+3. **Gewoon oefenen**
+   - De oefening en de leerinhoud staan centraal.
+   - Personages zijn optioneel en kunnen afwezig blijven of slechts minimaal zichtbaar zijn.
+   - Snelheid, duidelijkheid en focus op de taak gaan voor visuele aankleding.
+
+Deze drie niveaus zijn een functionele ontwerpindeling, geen vastgelegde technische modes, kwaliteitsnormen of verplichte UI-layouts. De concrete invulling kan per ervaring verschillen.
+
+### Grens tussen Character System en Experience System
+
+Het Character System blijft verantwoordelijk voor de identiteit en karaktergebonden mogelijkheden van Paco, Milo en eventuele latere personages. Het feit dat een personage in een verhaal uitgebreid of tijdens een oefening minimaal wordt getoond, verandert zijn karakteridentiteit niet.
+
+De keuze hoe uitgebreid een ervaring wordt gepresenteerd raakt aan de presentatie- en ervaringsconfiguratie. De precieze verdeling van technische verantwoordelijkheid tussen Character System, Experience System en eventuele andere onderdelen moet nog worden getoetst aan de bestaande architectuur en verantwoordelijkhedendocumentatie. Met deze ontwerpregel wordt dus nog geen nieuw technisch contract of eigenaarschap besloten.
+
+## 7. Technische opties — nog geen keuze
 
 Mogelijke technieken zoals 2D-skeletal animation, vectoranimatie of andere character-animationmethoden zijn nog niet geselecteerd. Ook een specifieke tool of editor is nog niet gekozen.
 
 Vergelijk opties pas nadat de gewenste karakterstijl, bewegingen, benodigde aanzichten, runtime-eisen en herbruikbaarheid duidelijk zijn. Geen tool installeren of architectuur vastleggen op basis van een aanname.
 
-## 7. Ontwerpvolgorde
+## 8. Ontwerpvolgorde
 
 1. De Character System-verantwoordelijkheden en grenzen vaststellen.
 2. De gewenste visuele richting voor Paco bepalen.
@@ -119,7 +150,7 @@ Vergelijk opties pas nadat de gewenste karakterstijl, bewegingen, benodigde aanz
 6. Een herbruikbare character-basis ontwerpen.
 7. Pas na akkoord een eerste Paco-implementatie plannen.
 
-## 8. Buiten scope op dit moment
+## 9. Buiten scope op dit moment
 
 - Milo ontwerpen of uiterlijk invullen.
 - Een definitieve stem kiezen.

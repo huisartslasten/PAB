@@ -146,3 +146,14 @@
 - De grens tussen Character System en Experience System expliciet opengehouden; de precieze technische verantwoordelijkheidsverdeling moet nog worden getoetst.
 - Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, assets, database, Supabase-schema of LIVE-resource gewijzigd.
 - Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.
+
+## 2026-12-08 — Character-productierichting verduidelijkt (AI-first, viervoetige hond)
+
+- De gebruiker heeft verduidelijkt dat Paco een hond is met menselijke eigenschappen: viervoetige voortbeweging is de basis; zitten, rechtop zitten/staan en voorwerpen oppakken/vasthouden moeten eveneens worden onderzocht.
+- AI-first is als productie-uitgangspunt vastgelegd. Er is momenteel geen illustrator beschikbaar; een illustrator is geen voorwaarde om te starten en is uitsluitend een mogelijke terugvaloptie na concrete proeven.
+- Karakterconsistentie is als harde kwaliteitseis vastgelegd: Paco en Milo moeten herkenbaar hetzelfde blijven over aanzichten, houdingen, scènes en animaties. Een vaste goedgekeurde visuele referentie per personage is vereist.
+- Professionele antropomorfe dierenanimatie (onder meer PAW Patrol en Disney) is als onderzoeksreferentie besproken; er is geen bestaande stijl of karakter gekozen om te kopiëren.
+- Rive, Spine en AI-ondersteunde afbeelding-naar-lagen/rigging-tools blijven kandidaten; geen tool of animatiemethode is gekozen.
+- De proof-of-concept moet een viervoetig hondenkarakter testen, inclusief lopen, rennen, zitten, rechtop handelen, voorwerpen hanteren en consistente identiteit.
+- Alleen documentatie gewijzigd op `refactor/professional-v1`; geen applicatiecode, character-assets, database, Supabase-schema of LIVE-resource gewijzigd.
+- Voor deze documentatiestap zijn geen tests of regressies uitgevoerd; er wordt geen groene teststatus geclaimd.

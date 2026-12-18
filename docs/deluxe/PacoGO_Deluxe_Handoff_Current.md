@@ -99,12 +99,12 @@ De genoemde technologieën Phaser, PixiJS, Construct 3, H5P, Genially, Ink en Tw
 
 De Character System-onderzoeksfase is gestart. De volgende chat moet niet opnieuw beginnen met de eerdere engine-analyses of reeds behandelde algemene character-onderwerpen.
 
-**Ga verder met de concrete AI-first productieonderzoekslijn voor Paco als viervoetige hond met menselijke eigenschappen.** Onderzoek hoe we met AI en zelf te gebruiken software van één vast ontwerp naar een consistent, animeerbaar hondachtig karakter komen.
+**Ga verder met de concrete AI-first productieonderzoekslijn voor Paco als humanoïde hond.** De ontwerpkeuze is gewijzigd: Paco is een antropomorf/humanoïde hondenpersonage dat rechtop op twee benen loopt. Hij heeft menselijke lichaamsoriëntatie en handelingen, gecombineerd met herkenbare hondenkenmerken. Een viervoetige basis is nadrukkelijk niet meer de gekozen richting. Onderzoek hoe we met AI en zelf te gebruiken software van één vast ontwerp naar een consistent, animeerbaar humanoïde karakter komen.
 
 De volgende proof-of-concept moet aantonen:
 1. één goedgekeurd karakterontwerp met consistente aanzichten;
 2. omzetting naar afzonderlijke, bruikbare onderdelen of een gelijkwaardig animatiemodel;
-3. viervoetig lopen en rennen;
+3. rechtop lopen en rennen op twee benen;
 4. zitten en gecontroleerd rechtop zitten/staan;
 5. voorwerpen oppakken en vasthouden met voorpoten of bek;
 6. kop, ogen, oren, mond en staart afzonderlijk laten reageren;
@@ -129,10 +129,19 @@ De gebruiker wil concrete, kleine stappen en geen eindeloze analyse. Leg kort ui
 
 ### Aanvullende vastgestelde eisen (8 december 2026)
 
-- **Paco is een hond met menselijke eigenschappen**, niet een menselijk figuur met hondenkenmerken. Viervoetig lopen en rennen vormen de natuurlijke basis; daarnaast moet hij onder meer kunnen zitten, waar passend rechtop zitten/staan, voorwerpen oppakken/vasthouden, communiceren en emoties uitbeelden.
+- **Paco is een humanoïde hond (antropomorf hondenpersonage).** Hij loopt en rent rechtop op twee benen. Zijn lichaamsbouw en bewegingsbasis zijn humanoïde, met behoud van zijn vaste hondenidentiteit en herkenbare hondenkenmerken. Hij kan zitten, staan, lopen, rennen, voorwerpen oppakken en vasthouden, communiceren en emoties uitbeelden. De oude keuze voor viervoetige voortbeweging is vervallen en mag niet meer als actuele eis worden gebruikt.
 - **AI-first:** de gebruiker heeft momenteel geen illustrator. Begin met AI en zelf te gebruiken software; een illustrator is geen voorwaarde en alleen een mogelijke terugvaloptie als concrete proeven aantonen dat iets noodzakelijks niet haalbaar is.
 - **Karakterconsistentie is een harde eis:** Paco en Milo moeten over scènes, poses, aanzichten en animaties herkenbaar hetzelfde blijven. Per personage is een vaste goedgekeurde visuele referentie nodig. Niet voor iedere scène een nieuw vrij gegenereerd karakterontwerp maken.
 - Professionele antropomorfe dierenanimatie, waaronder PAW Patrol en Disney, is als referentie besproken voor de combinatie van dierlijke beweging en menselijke expressie/handelingen; geen stijl of bestaand personage kopiëren.
 - Rive, Spine en AI-tools voor afbeelding-naar-lagen/rigging zijn kandidaten. Geen keuze is gemaakt en er is nog geen praktische proof-of-concept uitgevoerd.
-- Volgende proef moet een viervoetige hond testen, niet alleen een menselijke rig: lopen, rennen, zitten, rechtop handelen, voorwerpen hanteren, expressies en behoud van karakteridentiteit.
+- Volgende proef moet Paco als humanoïde hondenpersonage testen: rechtop lopen en rennen op twee benen, zitten, staan, voorwerpen hanteren, expressies en behoud van karakteridentiteit. Gebruik een humanoïde rig als uitgangspunt; geen viervoetige locomotion als basis.
 - Deze chat heeft onderzoek en documentatie voorbereid; er zijn geen applicatiecode, character-assets, dependencies, database, Supabase-schema of LIVE-resources gewijzigd. Er zijn geen tests/regressies uitgevoerd en er wordt geen groene status geclaimd.
+
+
+### Besluitwijziging Paco-character — 18 december 2026
+
+- **Definitieve actuele richting: Paco is humanoid.** Paco is een antropomorf hondenpersonage met een humanoïde lichaamsbouw en rechtopstaande houding.
+- **Paco loopt en rent op twee benen.** Dit is de gekozen standaardlocomotie.
+- De eerdere documentatie waarin Paco als viervoetig personage werd beschreven, is verouderd en wordt door dit besluit vervangen.
+- Ontwerp, model, rig, referentiebeelden, poses en animaties moeten voortaan op de humanoïde vorm worden gebaseerd. Niet terugvallen op een viervoetige hond of een hond die hoofdzakelijk op vier poten beweegt.
+- Paco blijft duidelijk een hond; humanoid betekent niet dat hij een mens met alleen hondenoren/-kop is. Zijn goedgekeurde karakteridentiteit en herkenbare hondenkenmerken moeten behouden blijven.

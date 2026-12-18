@@ -160,11 +160,13 @@ Vergelijk opties pas nadat de gewenste karakterstijl, bewegingen, benodigde aanz
 
 ## 10. Aanvullende karakter- en productie-eisen — 8 december 2026
 
-### Paco is een hond met menselijke eigenschappen
+### Paco is een humanoïde hond — actuele ontwerpkeuze
 
-De gebruiker heeft verduidelijkt dat Paco een hond is, geen menselijk personage met hondenkenmerken. Zijn natuurlijke voortbeweging is viervoetig: hij loopt en rent op vier poten. Tegelijkertijd heeft hij menselijke eigenschappen en moet hij onder meer kunnen zitten, waar passend rechtop komen, voorwerpen oppakken en vasthouden, communiceren en emoties uitbeelden.
+Paco is een antropomorf/humanoïde hondenpersonage. Hij heeft een humanoïde lichaamsbouw en beweegt rechtop op twee benen: **hij loopt en rent op twee benen**. De eerdere beschrijving waarin viervoetig lopen en rennen als natuurlijke basis werden genoemd, is vervallen.
 
-Dit moet in het karakterontwerp en de latere bewegingsspecificatie worden meegenomen. Onderzoek dus een hondgericht bewegingssysteem dat viervoetige bewegingen als basis heeft en ook houdingen/handelingen zoals zitten, rechtop zitten of staan en voorwerpen hanteren ondersteunt. De precieze anatomie, rig, overgangen en bewegingsoplossing zijn nog niet gekozen.
+Paco moet kunnen staan, lopen, rennen, zitten, voorwerpen oppakken en vasthouden, communiceren en emoties uitbeelden. Zijn ontwerp moet duidelijk herkenbaar een hond blijven; humanoid betekent niet een menselijk figuur met alleen een hondenkop of hondenoren. De vaste hondenidentiteit, kop, oren en andere goedgekeurde herkenningskenmerken blijven essentieel.
+
+Model, rig, poses, referentiebeelden en animaties moeten deze humanoïde keuze volgen. Gebruik een humanoïde rig als uitgangspunt. Een viervoetige locomotion-basis is niet langer de gewenste richting.
 
 ### AI-first als productie-uitgangspunt
 
@@ -181,3 +183,12 @@ AI mag worden ingezet voor ontwerpvarianten en productiehulp, maar consistentie 
 ### Professionele dierenanimatie als referentie
 
 De gebruiker heeft gevraagd te kijken naar hoe professionele animatiestudio's antropomorfe dieren animeren, met PAW Patrol en Disney als voorbeelden. De relevante ontwerpuitgangspunten zijn: behoud van herkenbare dierlijke anatomie en viervoetige beweging, gecombineerd met menselijke expressie en handelingen. Dit is een onderzoeksreferentie, geen opdracht om een bestaande stijl of personage te kopiëren.
+
+
+## 11. Besluitwijziging — humanoïde Paco (18 december 2026)
+
+- Paco is humanoid: een antropomorf hondenpersonage met humanoïde lichaamsbouw.
+- Hij loopt en rent rechtop op twee benen.
+- Deze keuze vervangt de eerdere viervoetige ontwerpomschrijving uit §10.
+- Alle toekomstige character sheets, modelbouw, rigging, poses en animaties moeten deze keuze volgen.
+- Behoud Paco's herkenbare hondenidentiteit en vaste uiterlijke kenmerken; maak er geen generieke menselijke avatar met hondenaccessoires van.
